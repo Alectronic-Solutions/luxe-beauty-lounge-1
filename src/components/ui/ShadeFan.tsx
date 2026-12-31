@@ -34,7 +34,7 @@ export function ShadeFan({ set, picked = -1, onPick, className }: { set: ShadeSe
       frame = 0;
       if (closing.current) return;
       const p = still ? 0.8 : Math.min(1, window.scrollY / (window.innerHeight * 0.55));
-      el.style.setProperty("--open", (0.46 + p * 0.54).toFixed(3));
+      el.style.setProperty("--open", (0.76 + p * 0.24).toFixed(3));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     let timer = 0;
