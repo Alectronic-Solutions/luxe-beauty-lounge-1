@@ -133,22 +133,6 @@ export default function BookingPage() {
                     setModalOpen(true);
                   }}
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                    <div>
-                      <label htmlFor="pg-name" className={LABEL}>Full name *</label>
-                      <input id="pg-name" type="text" name="name" required autoComplete="name" className={FIELD} />
-                    </div>
-                    <div>
-                      <label htmlFor="pg-phone" className={LABEL}>Phone</label>
-                      <input id="pg-phone" type="tel" name="phone" autoComplete="tel" className={FIELD} />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="pg-email" className={LABEL}>Email *</label>
-                    <input id="pg-email" type="email" name="email" required autoComplete="email" className={FIELD} />
-                  </div>
-
                   <div>
                     <label htmlFor="pg-service" className={LABEL}>Service</label>
                     <div className="relative">
@@ -170,6 +154,22 @@ export default function BookingPage() {
                   <div>
                     <label htmlFor="pg-timing" className={LABEL}>Days and times that suit you</label>
                     <input id="pg-timing" type="text" name="preferred_time" placeholder="Weekday mornings, for example" className={FIELD} />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                    <div>
+                      <label htmlFor="pg-name" className={LABEL}>Full name *</label>
+                      <input id="pg-name" type="text" name="name" required autoComplete="name" className={FIELD} />
+                    </div>
+                    <div>
+                      <label htmlFor="pg-phone" className={LABEL}>Phone</label>
+                      <input id="pg-phone" type="tel" name="phone" autoComplete="tel" className={FIELD} />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="pg-email" className={LABEL}>Email *</label>
+                    <input id="pg-email" type="email" name="email" required autoComplete="email" className={FIELD} />
                   </div>
 
                   <div>
