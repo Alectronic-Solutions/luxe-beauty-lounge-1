@@ -1,17 +1,15 @@
 /* A salon color fan, laid on a table. --open is how far it is spread, 0 to 1. */
-.table { --open: 0.5; overflow: hidden; contain: layout paint; perspective: 1500px; background: radial-gradient(80% 70% at 60% 60%, #fdf8ee, #ead9d9 75%, #dcc6d3); }
+.table { --open: 0.5; overflow: hidden; contain: layout paint; perspective: 1500px; background: #efe3dd var(--top-small) center / cover; }
+@media (min-width: 640px) { .table { background-image: var(--top); } }
 .fan { position: absolute; left: 50%; top: 79%; width: 0; height: 0; transform-style: preserve-3d;
   transform: scale(var(--fit, 1)) rotateX(calc(58deg - var(--open) * 14deg)) rotateZ(calc(-26deg + var(--open) * 26deg)); }
 .blade { position: absolute; left: -46px; top: -560px; width: 92px; height: 600px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 46px 560px; transform-style: preserve-3d;
   transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
   transform: rotateZ(calc(var(--i) * var(--open) * 9.6deg)) translateZ(calc(var(--n) * 5px)); }
 .blade[aria-pressed='true'] { transform: rotateZ(calc(var(--i) * var(--open) * 9.6deg)) translateZ(calc(var(--n) * 5px + 44px)) translateY(-34px); }
-.card { position: absolute; inset: 0; border-radius: 40px 40px 26px 26px; background: #fffdf9; box-shadow: 0 2px 0 #cdbfae, -5px 9px 16px #1c0b2e2b; }
-.shade { position: absolute; inset: 8px 8px 210px; border-radius: 33px 33px 6px 6px; background: var(--c); transition: background-color 420ms ease; overflow: hidden; }
-.shade::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, #fff0 20%, #ffffff59 34%, #fff0 46%), linear-gradient(#0000 60%, #0002); }
-.hair .shade::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(91deg, #0000 0 3px, #00000026 3px 4px, #0000 4px 7px, #ffffff2e 7px 8px); }
-.label { position: absolute; left: 0; right: 0; bottom: 150px; text-align: center; font: 500 17px/1.1 var(--font-dm-sans), sans-serif; color: #1c0b2e; }
-.pin { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f7dfc4, #c8956c 60%, #8a5634); transform: translateZ(80px); }
+.card { position: absolute; inset: 0; border-radius: 40px 40px 26px 26px; background: #f4ece3 center / 100% 100%; box-shadow: 0 2px 0 #cdbfae, -5px 9px 16px #1c0b2e3d; }
+.label { position: absolute; left: 0; right: 0; bottom: 150px; text-align: center; font: 500 16px/1.1 var(--font-dm-sans), sans-serif; color: #1c0b2e; }
+.pin { position: absolute; left: -23px; top: -23px; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f7dfc4, #c8956c 60%, #8a5634); box-shadow: 0 3px 5px #1c0b2e55; transform: translateZ(47px); }
 .blade:focus-visible { outline: none; }
 .blade:focus-visible .card { outline: 5px solid #1c0b2e; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .blade, .shade { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .blade { transition: none; } }

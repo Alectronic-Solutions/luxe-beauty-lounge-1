@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { assetPath } from "@/lib/assetPath";
 import css from "./ShadeFan.module.css";
 
 type Shade = [name: string, color: string];
@@ -15,6 +16,10 @@ export const SHADES = {
 } satisfies Record<string, Shade[]>;
 
 export type ShadeSet = keyof typeof SHADES;
+
+/** Pictures of the blades in public/scenes/blades, nine per set in this order. */
+const SETS: ShadeSet[] = ["brow", "skin", "hair", "bridal", "nails"];
+const blade = (set: ShadeSet, n: number) => assetPath(`/scenes/blades/${String(SETS.indexOf(set) * 9 + n).padStart(2, "0")}.avif`);
 
 /**
  * Opens as the page scrolls and closes for a beat when the set of shades changes.
@@ -39,6 +44,7 @@ export function ShadeFan({ set, picked = -1, onPick, className }: { set: ShadeSe
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     let timer = 0;
     if (set !== shown) {
+      SHADES[set].forEach((_, n) => { new Image().src = blade(set, n); });
       if (still) setShown(set);
       else {
         closing.current = true;
@@ -53,13 +59,12 @@ export function ShadeFan({ set, picked = -1, onPick, className }: { set: ShadeSe
   const shades = SHADES[shown];
   const mid = (shades.length - 1) / 2;
   return (
-    <div ref={box} className={`${css.table} ${shown === "hair" || shown === "brow" ? css.hair : ""} ${className ?? ""}`} aria-hidden={onPick ? undefined : true}>
+    <div ref={box} className={`${css.table} ${className ?? ""}`} style={{ "--top": `url(${assetPath("/scenes/table.avif")})`, "--top-small": `url(${assetPath("/scenes/table-small.avif")})` } as CSSProperties} aria-hidden={onPick ? undefined : true}>
       <div className={css.fan} role={onPick ? "group" : undefined} aria-label={onPick ? "Shades. Pick one to pull it out." : undefined}>
         {shades.map(([name, color], n) => {
           const style = { "--i": n - mid, "--n": n, "--c": color } as CSSProperties;
           const face = (
-            <span className={css.card}>
-              <span className={css.shade} />
+            <span className={css.card} style={{ backgroundImage: `url(${blade(shown, n)})` }}>
               <span className={css.label}>{name}</span>
             </span>
           );
