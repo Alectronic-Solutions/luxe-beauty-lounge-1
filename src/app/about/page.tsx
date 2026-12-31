@@ -135,7 +135,7 @@ export default function AboutPage() {
             >
               {[
                 { num: "2013", label: "Year founded" },
-                { num: "800+", label: "Clients served" },
+                { num: "1", label: "Client per room" },
                 { num: "6",    label: "Expert practitioners" },
                 { num: "12+",  label: "Years of mastery" },
               ].map((s, i) => (

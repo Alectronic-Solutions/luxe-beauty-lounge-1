@@ -97,7 +97,7 @@ export function Testimonials() {
           className="font-display font-light text-plum leading-tight"
           style={{ fontSize: "clamp(2.25rem,4.5vw,4rem)" }}
         >
-          Words that mean more than five stars
+          What a visit feels like
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -106,7 +106,7 @@ export function Testimonials() {
           transition={{ duration: 0.55, delay: 0.17 }}
           className="mt-4 font-body font-light text-charcoal/65 text-sm tracking-wide"
         >
-          Real words from clients we know by name.
+          Sample quotes written for this demo. Luxe is a fictional studio and these are not real clients.
         </motion.p>
       </div>
 
@@ -148,19 +148,6 @@ export function Testimonials() {
         </div>
       </div>
 
-      <div className="container-luxury mt-8 text-center">
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={viewportOnce}
-          transition={{ delay: 0.5 }}
-          className="font-body text-sm text-charcoal/65 tracking-wide"
-        >
-          Join{" "}
-          <span className="text-charcoal/70 font-medium">800+ clients</span>{" "}
-          who trust us with their most important looks.
-        </motion.p>
-      </div>
     </section>
   );
 }

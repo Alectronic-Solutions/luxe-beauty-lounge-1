@@ -147,15 +147,6 @@ export function Footer() {
               })}
             </div>
 
-            {/* Rating indicator */}
-            <div className="flex items-center justify-center md:justify-start gap-2 mt-6">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <svg key={i} width="10" height="10" viewBox="0 0 10 10" fill="#C8956C" aria-hidden>
-                  <path d="M5 1l.96 2.96H9.1L6.52 5.72l.95 2.96L5 6.9l-2.47 1.78.95-2.96L.9 3.96H4.04L5 1Z" />
-                </svg>
-              ))}
-              <span className="font-body text-[0.68rem] text-ivory/55 tracking-wide ml-1">5.0 avg rating</span>
-            </div>
           </div>
 
           {/* Col 2: Navigation */}

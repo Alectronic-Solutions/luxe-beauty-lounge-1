@@ -177,8 +177,8 @@ export const SOCIAL_LINKS = [
 // shows the general area only. The exact address goes out with each
 // appointment confirmation.
 export const CONTACT_INFO = {
-  phone: "(555) 820-4400",
-  phoneHref: "tel:+15558204400",
+  phone: "(908) 555-0144",
+  phoneHref: "tel:+19085550144",
   email: "hello@luxebeautylounge.com",
   area: "Westfield, New Jersey",
   areaShort: "Westfield, NJ",

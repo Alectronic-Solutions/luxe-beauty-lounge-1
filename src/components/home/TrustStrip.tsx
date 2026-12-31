@@ -12,8 +12,8 @@ const BADGES = [
         <path d="M14 2L16.47 9.53H24.5L18.02 13.97L20.49 21.5L14 17.06L7.51 21.5L9.98 13.97L3.5 9.53H11.53L14 2Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" fill="none" />
       </svg>
     ),
-    label: "Top Rated",
-    sub: "Union County, NJ",
+    label: "Consultation First",
+    sub: "Every new client, no charge",
   },
   {
     icon: (
@@ -42,8 +42,8 @@ const BADGES = [
         <path d="M4 8h20M4 14h14M4 20h9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
       </svg>
     ),
-    label: "800+ Clients",
-    sub: "And a waitlist to prove it",
+    label: "One Room, One Client",
+    sub: "No shared treatment floor",
   },
   {
     icon: (
