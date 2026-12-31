@@ -49,28 +49,11 @@ export function GalleryTile({
         className="block w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.05]"
       />
 
-      {/* Category badge (hover devices: fades out as the overlay comes in) */}
-      <span
-        className="absolute top-3 left-3 sm:top-4 sm:left-4 font-body text-[0.95rem] sm:text-[0.95rem] px-2.5 py-1 rounded-pill transition-opacity duration-300 group-hover:opacity-0 [@media(hover:none)]:hidden"
-        style={{
-          background: "rgba(28,11,46,0.55)",
-          backdropFilter: "blur(6px)",
-          WebkitBackdropFilter: "blur(6px)",
-          border: "1px solid rgba(200,149,108,0.15)",
-          color: "rgba(245,230,200,0.8)",
-        }}
-      >
-        {item.category}
-      </span>
-
       {/* Caption: on hover for mouse users, always visible on touch screens */}
       <span
         className="absolute inset-0 flex flex-col justify-end p-3 sm:p-5 text-left opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300"
         style={{ background: "linear-gradient(to top,rgba(28,11,46,0.8) 0%,rgba(28,11,46,0.25) 45%,transparent 70%)" }}
       >
-        <span className="block font-body text-[0.95rem] sm:text-[0.95rem] text-rose-gold-light mb-1">
-          {item.category}
-        </span>
         <span className="block font-display text-[0.95rem] sm:text-xl text-ivory leading-tight">
           {item.label}
         </span>

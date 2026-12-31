@@ -31,10 +31,9 @@ export function Footer() {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
               <p className="font-display text-ivory text-xl md:text-2xl leading-tight">
-                Stay in the know.{" "}
-                Seasonal updates, first access.
+                A short email when the seasonal menu changes.
               </p>
-              <p className="font-body text-sm text-ivory mt-1.5">No noise. Just what matters. Unsubscribe any time.</p>
+              <p className="font-body text-sm text-ivory mt-1.5">Four a year. Unsubscribe any time.</p>
             </div>
             <form
               className="flex-shrink-0 w-full md:w-auto"
@@ -85,7 +84,7 @@ export function Footer() {
             </Link>
 
             <p className="font-body text-[0.95rem] text-ivory leading-[1.75] max-w-[220px] mx-auto md:mx-0">
-              An elevated beauty experience crafted for those who expect the exceptional.
+              Skin, hair, brows, nails and bridal in Westfield. One client per room.
             </p>
 
           </div>

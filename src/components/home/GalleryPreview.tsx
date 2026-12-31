@@ -33,7 +33,7 @@ export function GalleryPreview() {
               className="font-display text-plum leading-tight"
               style={{ fontSize: "clamp(2.25rem,4.5vw,4rem)" }}
             >
-              A window into the craft
+              Up close
             </motion.h2>
           </div>
           <motion.div
@@ -44,9 +44,6 @@ export function GalleryPreview() {
               className="group/gal inline-flex items-center gap-2.5 py-1 font-body text-[0.95rem] text-plum hover:text-plum border-b border-plum/20 hover:border-plum/50 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-gold"
             >
               Full gallery
-              <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden className="transition-transform duration-200 group-hover/gal:translate-x-1">
-                <path d="M1 4H11M8 1L11 4L8 7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
             </Link>
           </motion.div>
         </div>

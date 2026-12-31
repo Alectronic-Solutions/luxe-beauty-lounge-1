@@ -10,7 +10,7 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <PageHeader shades="skin" title="Six people, one client per room" subtitle="Luxe is not the biggest salon in Westfield. It is the one that never double-books." />
+        <PageHeader shades="skin" title="Five people, one client per room" subtitle="Luxe is not the biggest salon in Westfield. It is the one that never double-books." />
 
         <section aria-labelledby="story-title" className="bg-white">
           <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
@@ -21,7 +21,7 @@ export default function AboutPage() {
               <div className="mt-6 max-w-[36rem] space-y-5 text-lg leading-relaxed">
                 <p>Isabelle Laurent worked as a facialist in New York and at a resort in the Hudson Valley. The part she remembered was never the product. It was whether the person doing the work was paying attention.</p>
                 <p>She moved back to New Jersey to be near family and opened Luxe in 2013, in a converted Victorian just off downtown. The rule on day one was one client per room, and it has not changed.</p>
-                <p>There are six people here now. Each does one thing, and does it all day.</p>
+                <p>There are five people here now, counting her. Isabelle still does most of the facials.</p>
               </div>
             </div>
           </div>
@@ -29,8 +29,8 @@ export default function AboutPage() {
 
         <section aria-labelledby="team-title" className="section-py bg-ivory-dark">
           <div className="container-luxury">
-            <h2 id="team-title" className="font-display text-[clamp(2rem,3.6vw,3.25rem)] text-plum">Who you might see</h2>
-            <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 lg:grid-cols-3">
+            <h2 id="team-title" className="font-display text-[clamp(2rem,3.6vw,3.25rem)] text-plum">Who else you might see</h2>
+            <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 lg:grid-cols-4">
               {TEAM.map((m) => (
                 <li key={m.name}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}

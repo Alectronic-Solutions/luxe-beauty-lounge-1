@@ -13,10 +13,10 @@ export function AboutPreview() {
           </h2>
           <p className="mt-5 text-lg">Isabelle Laurent, founder</p>
           <p className="mt-7 max-w-[34rem] text-lg leading-relaxed">
-            Isabelle spent ten years in destination spas before opening here in 2013. There are six people on the team,
+            Isabelle spent ten years in destination spas before opening here in 2013. There are five people on the team,
             one client per room, and nobody books two people into the same hour.
           </p>
-          <p className="mt-8"><Link href="/about" className="text-link text-link-light">Meet the six of us</Link></p>
+          <p className="mt-8"><Link href="/about" className="text-link text-link-light">Meet the five of us</Link></p>
         </div>
       </div>
     </section>

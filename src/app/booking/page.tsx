@@ -12,17 +12,17 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const VP = { once: true, amount: 0.15 } as const;
 
 
-const LABEL = "block font-body text-[0.95rem] text-charcoal mb-3";
+const LABEL = "block font-body text-base font-medium text-charcoal mb-1.5";
 const FIELD =
-  "w-full bg-transparent border-0 border-b border-charcoal/20 focus:border-rose-gold outline-none py-2.5 font-body text-[0.9375rem] text-charcoal placeholder:text-charcoal transition-colors duration-300";
-const EYEBROW = "font-body text-[0.95rem] text-rose-gold-deep mb-2";
+  "w-full bg-transparent border-0 border-b border-charcoal/60 focus:border-rose-gold outline-none py-2.5 font-body text-lg text-charcoal placeholder:text-charcoal/70 transition-colors duration-300";
+const EYEBROW = "font-display text-xl text-plum mb-1.5";
 
 /* ── Towns served, in words ── */
 function AreaServed() {
   return (
     <div className="border-t border-plum/25 pt-5">
       <p className={EYEBROW}>Clients visit from</p>
-      <p className="font-body text-[0.95rem] leading-relaxed text-charcoal">{CONTACT_INFO.areasServed.join(", ")} and beyond.</p>
+      <p className="font-body text-lg leading-relaxed text-charcoal">{CONTACT_INFO.areasServed.join(", ")} and beyond.</p>
     </div>
   );
 }
@@ -43,24 +43,18 @@ const FAQS = [
 ];
 
 /* ── FAQ Accordion Item ── */
-function FaqItem({ faq, isOpen, onToggle, index }: { faq: typeof FAQS[number]; isOpen: boolean; onToggle: () => void; index: number }) {
+function FaqItem({ faq, isOpen, onToggle }: { faq: typeof FAQS[number]; isOpen: boolean; onToggle: () => void }) {
   return (
     <motion.div
-      className="border-b border-ivory/[0.08]"
+      className="border-b border-ivory/25"
     >
       <button
         onClick={onToggle}
         aria-expanded={isOpen}
         className="w-full flex items-start justify-between gap-6 py-6 text-left group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-gold"
       >
-        <div className="flex items-start gap-4">
-          <span
-            className="font-display mt-0.5 shrink-0"
-            style={{ fontSize: "1.1rem", color: "#D9AE90", lineHeight: 1.4 }}
-          >
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <p className="font-display text-ivory group-hover:text-champagne transition-colors duration-200" style={{ fontSize: "clamp(1rem, 1.4vw, 1.2rem)", lineHeight: 1.4 }}>
+        <div>
+          <p className="font-display text-ivory group-hover:text-champagne transition-colors duration-200" style={{ fontSize: "clamp(1.25rem, 1.8vw, 1.6rem)", lineHeight: 1.4 }}>
             {faq.q}
           </p>
         </div>
@@ -83,7 +77,7 @@ function FaqItem({ faq, isOpen, onToggle, index }: { faq: typeof FAQS[number]; i
             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
             className="overflow-hidden"
           >
-            <p className="font-body text-sm text-ivory leading-[1.8] pb-6 pl-9 max-w-2xl">
+            <p className="font-body text-lg text-ivory leading-relaxed pb-7 max-w-2xl">
               {faq.answer}
             </p>
           </motion.div>
@@ -127,7 +121,7 @@ export default function BookingPage() {
                 transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
                 className="lg:order-2"
               >
-                <p className="font-body text-[0.95rem] text-rose-gold-deep mb-8">Ask for a time</p>
+                <h2 className="font-display text-plum mb-8" style={{ fontSize: "clamp(1.75rem,3vw,2.5rem)" }}>Ask for a time</h2>
                 <form
                   className="space-y-8"
                   onSubmit={(e) => {
@@ -141,22 +135,22 @@ export default function BookingPage() {
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                     <div>
-                      <label htmlFor="pg-name" className={LABEL}>Full Name *</label>
-                      <input id="pg-name" type="text" name="name" required autoComplete="name" placeholder="Your full name" className={FIELD} />
+                      <label htmlFor="pg-name" className={LABEL}>Full name *</label>
+                      <input id="pg-name" type="text" name="name" required autoComplete="name" className={FIELD} />
                     </div>
                     <div>
                       <label htmlFor="pg-phone" className={LABEL}>Phone</label>
-                      <input id="pg-phone" type="tel" name="phone" autoComplete="tel" placeholder="(555) 000-0000" className={FIELD} />
+                      <input id="pg-phone" type="tel" name="phone" autoComplete="tel" className={FIELD} />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="pg-email" className={LABEL}>Email Address *</label>
-                    <input id="pg-email" type="email" name="email" required autoComplete="email" placeholder="your@email.com" className={FIELD} />
+                    <label htmlFor="pg-email" className={LABEL}>Email *</label>
+                    <input id="pg-email" type="email" name="email" required autoComplete="email" className={FIELD} />
                   </div>
 
                   <div>
-                    <label htmlFor="pg-service" className={LABEL}>Service of Interest</label>
+                    <label htmlFor="pg-service" className={LABEL}>Service</label>
                     <div className="relative">
                       <select
                         id="pg-service"
@@ -174,13 +168,13 @@ export default function BookingPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="pg-timing" className={LABEL}>Preferred Days / Times</label>
-                    <input id="pg-timing" type="text" name="preferred_time" placeholder="e.g. Weekday mornings, Saturday afternoons" className={FIELD} />
+                    <label htmlFor="pg-timing" className={LABEL}>Days and times that suit you</label>
+                    <input id="pg-timing" type="text" name="preferred_time" placeholder="Weekday mornings, for example" className={FIELD} />
                   </div>
 
                   <div>
                     <label htmlFor="pg-message" className={LABEL}>Anything else we should know?</label>
-                    <textarea id="pg-message" name="message" rows={4} placeholder="Skin concerns, hair history, questions..." className={`${FIELD} resize-none leading-[1.7]`} />
+                    <textarea id="pg-message" name="message" rows={4} className={`${FIELD} resize-none leading-[1.7]`} />
                   </div>
 
                   <div className="pt-2">
@@ -188,9 +182,9 @@ export default function BookingPage() {
                       type="submit"
                       className="btn-primary w-full py-4 justify-center text-[0.95rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
                     >
-                      Send Inquiry
+                      Send my request
                     </button>
-                    <p className="text-center font-body text-[0.95rem] text-charcoal mt-4 ">We respond to all inquiries within one business day.</p>
+                    <p className="text-center font-body text-charcoal mt-4 ">A person reads every message and answers within one business day.</p>
                   </div>
                 </form>
               </motion.div>
@@ -202,11 +196,11 @@ export default function BookingPage() {
               >
                 <motion.div>
                   <h2 className="font-display text-plum mb-6" style={{ fontSize: "clamp(1.5rem,2.5vw,2rem)" }}>Find us</h2>
-                  <div className="grid grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-6 font-body text-sm text-charcoal leading-relaxed">
+                  <div className="grid grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-6 font-body text-lg text-charcoal leading-relaxed">
                     <div className="col-span-2 lg:col-span-1">
                       <p className={EYEBROW}>Location</p>
                       <p className="text-charcoal">{CONTACT_INFO.area}</p>
-                      <p className="text-[0.95rem] text-charcoal mt-1">{CONTACT_INFO.addressNote}</p>
+                      <p className="text-charcoal mt-1">{CONTACT_INFO.addressNote}</p>
                     </div>
                     <div>
                       <p className={EYEBROW}>Phone</p>
@@ -218,7 +212,7 @@ export default function BookingPage() {
                         <p>{CONTACT_INFO.hours.weekday}</p>
                         <p>{CONTACT_INFO.hours.saturday}</p>
                         <p>{CONTACT_INFO.hours.sunday}</p>
-                        <p className="text-charcoal text-[0.95rem] pt-0.5">Closed Mondays</p>
+                        <p className="text-charcoal pt-0.5">Closed Mondays</p>
                       </div>
                     </div>
                     <div className="col-span-2 lg:col-span-1">
@@ -231,23 +225,6 @@ export default function BookingPage() {
                 <motion.div>
                   <AreaServed />
                 </motion.div>
-
-                {/* Quick response promise */}
-                <motion.div
-                  className="rounded-[16px] p-5 flex items-start gap-4"
-                  style={{ background: "rgba(200,149,108,0.08)", border: "1px solid rgba(200,149,108,0.18)" }}
-                >
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-rose-gold shrink-0 mt-0.5" style={{ background: "rgba(200,149,108,0.12)" }}>
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-                      <circle cx="7" cy="7" r="6" stroke="currentColor" strokeWidth="1.1" />
-                      <path d="M7 4v3.5l2 2" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="font-body text-[0.95rem] font-medium text-charcoal ">Response within one business day</p>
-                    <p className="font-body text-[0.95rem] text-charcoal mt-0.5 leading-snug">We personally review every inquiry and follow up by phone or email.</p>
-                  </div>
-                </motion.div>
               </motion.div>
             </div>
           </div>
@@ -257,7 +234,7 @@ export default function BookingPage() {
         <section className="section-py" style={{ background: "#1C0B2E" }}>
           <div className="container-luxury max-w-3xl mx-auto">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.55 }}>
-              <h2 className="font-display text-ivory mb-12" style={{ fontSize: "clamp(1.75rem,3.5vw,2.5rem)" }}>Frequently asked questions</h2>
+              <h2 className="font-display text-ivory mb-12" style={{ fontSize: "clamp(1.75rem,3.5vw,2.5rem)" }}>Before you book</h2>
             </motion.div>
             <motion.div
               viewport={VP}
@@ -266,7 +243,6 @@ export default function BookingPage() {
                 <FaqItem
                   key={faq.q}
                   faq={faq}
-                  index={i}
                   isOpen={openFaq === i}
                   onToggle={() => setOpenFaq(openFaq === i ? null : i)}
                 />
@@ -277,7 +253,7 @@ export default function BookingPage() {
             <motion.p
               viewport={VP}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="mt-12 font-body text-sm text-ivory text-center leading-relaxed"
+              className="mt-12 font-body text-lg text-ivory leading-relaxed"
             >
               Still have questions? Call us at{" "}
               <a href={CONTACT_INFO.phoneHref} className="text-ivory underline underline-offset-4 decoration-rose-gold/40 hover:text-ivory transition-colors duration-200">

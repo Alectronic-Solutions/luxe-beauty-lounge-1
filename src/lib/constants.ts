@@ -142,13 +142,12 @@ export const GALLERY_ITEMS = [
 
 export const GALLERY_CATEGORIES = ["All", "Skin", "Hair", "Bridal", "Brow & Lash", "Body", "Nails"] as const;
 
+// Everyone except the founder, who has her own section on the About page.
 export const TEAM = [
-  { name: "Isabelle Laurent",    role: "Founder & Creative Director",  specialty: "Advanced Skin Treatments",  src: "/images/team/team-1.webp" },
-  { name: "Maelle Fontaine",     role: "Senior Colorist",              specialty: "Balayage & Color Correction",  src: "/images/team/team-2.webp" },
-  { name: "Suki Nakamura",       role: "Brow & Lash Artist",           specialty: "Brow Architecture & Lash Lifting",  src: "/images/team/team-3.webp" },
-  { name: "Dominique Castillo",  role: "Nail Artist",                  specialty: "Gel & Hard Gel Extensions",  src: "/images/team/team-4.webp" },
-  { name: "Rania Khalil",        role: "Body & Wellness Specialist",   specialty: "Wraps, Firming & Lymphatics",  src: "/images/team/team-5.webp" },
-  { name: "Celine Moreau",       role: "Skin Therapist",               specialty: "Chemical Peels & Acne Protocols",  src: "/images/team/team-6.webp" },
+  { name: "Dominique Castillo",  role: "Senior colorist",      specialty: "Balayage and color correction",  src: "/images/team/team-4.webp" },
+  { name: "Suki Nakamura",       role: "Nail artist",          specialty: "Gel and soft almond extensions",  src: "/images/team/team-3.webp" },
+  { name: "Rania Khalil",        role: "Brow and lash artist", specialty: "Brow shaping and lash lifts",  src: "/images/team/team-5.webp" },
+  { name: "Celine Moreau",       role: "Skin and body therapist", specialty: "Peels, wraps and hot stone",  src: "/images/team/team-6.webp" },
 ] as const;
 
 

@@ -36,13 +36,13 @@ export default function GalleryPage() {
         {/* ── Sticky category filter ── */}
         <nav
           className="sticky z-30 border-b"
-          style={{ top: "var(--nav-h, 72px)", background: "rgba(250,247,242,0.94)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderColor: "rgba(232,208,160,0.4)" }}
+          style={{ top: "var(--nav-h, 72px)", background: "rgba(251,248,251,0.94)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderColor: "rgba(28,11,46,0.15)" }}
           aria-label="Filter gallery by category"
         >
           <div className="container-luxury">
             {/* Edge-to-edge scroll on phones so chips never get clipped by the gutter */}
             <div
-              className="flex items-center gap-2 overflow-x-auto py-3 sm:py-4 -mx-6 px-6 sm:mx-0 sm:px-0"
+              className="flex items-center gap-6 overflow-x-auto py-3 sm:py-4 -mx-6 px-6 sm:mx-0 sm:px-0"
               style={{ scrollbarWidth: "none" }}
             >
               {GALLERY_CATEGORIES.map((cat) => {
@@ -54,16 +54,12 @@ export default function GalleryPage() {
                     type="button"
                     onClick={() => setActiveCategory(cat)}
                     aria-pressed={isActive}
-                    className={`shrink-0 font-body text-[0.95rem] px-4 py-2.5 rounded-pill transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-gold ${
-                      isActive
-                        ? "bg-plum text-ivory"
-                        : "text-charcoal hover:text-charcoal border border-charcoal/10 hover:border-charcoal/25 bg-transparent"
+                    className={`shrink-0 border-b-2 px-1 py-2.5 font-display text-xl transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-gold ${
+                      isActive ? "border-plum text-plum" : "border-transparent text-charcoal hover:border-rose-gold"
                     }`}
                   >
                     {cat}
-                    <span className={`ml-1.5 text-[0.95rem] ${isActive ? "text-ivory" : "text-charcoal"}`}>
-                      {count}
-                    </span>
+                    <span className="ml-1.5 font-body text-[0.95rem] text-charcoal">{count}</span>
                   </button>
                 );
               })}

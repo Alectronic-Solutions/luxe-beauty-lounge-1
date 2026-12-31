@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, DM_Sans } from "next/font/google";
+import { Bodoni_Moda, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { FloatingBookButton } from "@/components/layout/FloatingBookButton";
 import { MotionProvider } from "@/components/layout/MotionProvider";
@@ -8,7 +8,7 @@ import { BASE_PATH, SITE_URL, canonical } from "@/lib/site";
 import { DemoChat } from "@/components/DemoChat";
 import DemoNotice from "./DemoNotice";
 
-const fraunces = Fraunces({
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: "%s | Luxe Beauty Lounge",
   },
   description:
-    "An elevated beauty experience crafted for those who expect the exceptional. Luxury facials, hair color, bridal packages, and more.",
+    "A private day spa and salon in Westfield, New Jersey. Facials, hair color, brows, nails, body treatments and bridal, one client per room.",
   keywords: [
     "luxury salon",
     "day spa",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     url: canonical("/"),
     title: "Luxe Beauty Lounge | Luxury Day Spa & Salon",
     description:
-      "An elevated beauty experience crafted for those who expect the exceptional.",
+      "A private day spa and salon in Westfield, New Jersey. One client per room.",
     images: [
       {
         url: OG_IMAGE,
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Luxe Beauty Lounge | Luxury Day Spa & Salon",
     description:
-      "An elevated beauty experience crafted for those who expect the exceptional.",
+      "A private day spa and salon in Westfield, New Jersey. One client per room.",
     images: [OG_IMAGE],
   },
 };
@@ -86,7 +86,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${bodoni.variable} ${dmSans.variable}`}>
       <head>
         <link rel="icon" href={assetPath("/favicon.ico")} sizes="16x16 32x32 48x48" type="image/x-icon" />
         <link rel="shortcut icon" href={assetPath("/favicon.ico")} />
