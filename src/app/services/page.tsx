@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -9,233 +5,64 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { SERVICES } from "@/lib/constants";
 import { assetPath } from "@/lib/assetPath";
 
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const VP = { once: true, amount: 0.15 } as const;
-
-const SERVICE_BG: Record<string, string> = {
-  "signature-facial":  "linear-gradient(145deg,#1C0B2E 0%,#2E1249 50%,#1C0B2E 100%)",
-  "balayage-color":    "linear-gradient(145deg,#1a1a1a 0%,#2d2020 55%,#1a1210 100%)",
-  "bridal-packages":   "linear-gradient(145deg,#8B4A2A 0%,#C8956C 45%,#A87550 100%)",
-  "brow-lash":         "linear-gradient(145deg,#2e1249 0%,#1C0B2E 60%,#0e0517 100%)",
-  "body-treatments":   "linear-gradient(145deg,#2a1a0e 0%,#1a1008 60%,#0d0804 100%)",
-  "nail-artistry":     "linear-gradient(145deg,#8B4A2A 0%,#C8956C 50%,#E8C49A 100%)",
+const PHOTO: Record<string, { src: string; alt: string }> = {
+  "signature-facial": { src: "gallery-1", alt: "A facialist rolling a rose quartz roller along a client's cheek" },
+  "balayage-color": { src: "gallery-2", alt: "Long hair with hand-painted caramel balayage" },
+  "bridal-packages": { src: "gallery-3", alt: "A bride's low updo pinned with small white flowers" },
+  "brow-lash": { src: "gallery-6", alt: "Close view of a groomed brow and lifted lashes" },
+  "body-treatments": { src: "gallery-5", alt: "Warm stones laid out on a folded towel" },
+  "nail-artistry": { src: "gallery-4", alt: "Plum and chrome gel nails" },
 };
 
-const PROCESS_STEPS = [
-  { num: "01", label: "Consultation", body: "Every visit starts here. We listen before we touch." },
-  { num: "02", label: "Assessment",   body: "We read your skin, hair, or both, before deciding anything." },
-  { num: "03", label: "Treatment",    body: "Executed with precision, unhurried, and entirely focused on you." },
-  { num: "04", label: "Aftercare",    body: "You leave with a plan, not just results from a single session." },
+const VISIT = [
+  { label: "We talk", body: "Fifteen minutes, free on your first visit. We listen before we touch." },
+  { label: "We look", body: "Your skin, your hair, or both, before anything is decided." },
+  { label: "We work", body: "One client per room. Nobody is waiting for you to finish." },
+  { label: "You leave with a plan", body: "What to do at home, and when it is worth coming back." },
 ];
 
-// Shared stagger container
-const container = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
-};
-const item = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-};
-
 export default function ServicesPage() {
-  const featured = SERVICES.find((s) => s.featured)!;
-  const rest     = SERVICES.filter((s) => !s.featured);
-
   return (
     <>
       <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <PageHeader
-          eyebrow="Our Offerings"
-          title={<>Every service, crafted to<br className="hidden sm:block" /> an exacting standard.</>}
-          subtitle="We offer fewer services than most salons, deliberately. The ones we do, we do better than anyone."
-        />
+        <PageHeader title="Six services, done properly" subtitle="We offer fewer than most salons, on purpose. Every first visit starts with a free consultation.">
+          <ul className="flex flex-wrap gap-x-7 gap-y-2">
+            {SERVICES.map((s) => (
+              <li key={s.id}><a href={`#${s.id}`} className="text-link inline-block py-1">{s.name}</a></li>
+            ))}
+          </ul>
+        </PageHeader>
 
-        {/* ── Featured: Signature Facial ── */}
-        <section className="section-py" style={{ background: "#FAF7F2" }}>
-          <div className="container-luxury">
-            <motion.div
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VP}
-              transition={{ duration: 0.7, ease: EASE }}
-              id={featured.id}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-[24px] overflow-hidden"
-              style={{ boxShadow: "0 24px 64px rgba(28,11,46,0.14)" }}
-            >
-              <div
-                className="relative p-10 md:p-14 flex flex-col justify-between min-h-[420px] overflow-hidden"
-                style={{ background: SERVICE_BG[featured.id] }}
-              >
-                {/* Real photo behind the gradient */}
-                <Image
-                  src={assetPath("/images/services-facial.webp")}
-                  alt=""
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                  aria-hidden
-                  unoptimized
-                />
-                {/* Plum gradient overlay so text stays readable */}
-                <div className="absolute inset-0" style={{ background: "linear-gradient(145deg,rgba(28,11,46,0.82) 0%,rgba(46,18,73,0.70) 50%,rgba(28,11,46,0.78) 100%)" }} aria-hidden />
-                <div className="absolute -top-12 -right-12 w-56 h-56 rounded-full opacity-30 pointer-events-none" style={{ background: "radial-gradient(circle,#C8956C 0%,transparent 70%)", filter: "blur(36px)" }} aria-hidden />
-                <div className="relative z-10">
-                  <span className="font-body text-[0.62rem] tracking-[0.28em] uppercase text-rose-gold/80">
-                    {featured.category} &nbsp;·&nbsp; Featured
-                  </span>
-                  <h2 className="font-display font-light text-ivory mt-4 leading-tight" style={{ fontSize: "clamp(2rem,4vw,3.25rem)" }}>
-                    {featured.name}
-                  </h2>
-                  <p className="font-display italic text-rose-gold/70 mt-2" style={{ fontSize: "clamp(1rem,1.5vw,1.2rem)" }}>
-                    {featured.tagline}
-                  </p>
-                </div>
-                <div className="relative z-10 mt-10">
-                  <p className="font-body text-[0.6rem] tracking-[0.2em] uppercase text-ivory/55 mb-1">Starting from</p>
-                  <p className="font-display font-light text-champagne" style={{ fontSize: "clamp(1.75rem,3vw,2.5rem)" }}>{featured.priceFrom}</p>
-                  <p className="font-body text-xs text-ivory/55 mt-1">{featured.duration}</p>
-                </div>
+        {SERVICES.map((s, i) => (
+          <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className={i % 2 ? "bg-ivory-dark" : "bg-white"}>
+            <div className={`mx-auto grid max-w-[1440px] md:grid-cols-2 ${i % 2 ? "md:[&>img]:order-last" : ""}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={assetPath(`/images/gallery/${PHOTO[s.id].src}.webp`)} srcSet={`${assetPath(`/images/gallery/${PHOTO[s.id].src}-sm.webp`)} 720w, ${assetPath(`/images/gallery/${PHOTO[s.id].src}.webp`)} 1600w`} sizes="(min-width: 768px) 50vw, 100vw" alt={PHOTO[s.id].alt} loading={i ? "lazy" : "eager"} decoding="async" width={1600} height={1200} className="aspect-[4/3] h-full w-full object-cover md:aspect-auto md:max-h-[36rem]" />
+              <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-16 lg:py-16">
+                <h2 id={`${s.id}-title`} className="font-display text-[clamp(2rem,3.6vw,3.25rem)] text-plum">{s.name}</h2>
+                <p className="mt-3 text-xl font-medium text-plum">From {s.priceFrom}, {s.duration === "Custom" ? "length to suit the party" : s.duration}</p>
+                <p className="mt-5 max-w-lg text-lg leading-relaxed">{s.description}</p>
+                {s.id === "signature-facial" && <p className="mt-4 max-w-lg text-lg leading-relaxed">Cleanse, exfoliation, extractions, mask and a lymphatic massage are always part of it. The rest depends on what we find.</p>}
+                <p className="mt-7"><Link href={`/booking?service=${s.id}`} className="btn-primary">Book {s.name.toLowerCase()}</Link></p>
               </div>
+            </div>
+          </section>
+        ))}
 
-              <div className="p-10 md:p-14 bg-ivory flex flex-col justify-between">
-                <div className="space-y-5 text-charcoal/65 leading-[1.8]" style={{ fontSize: "clamp(0.875rem,1.1vw,1rem)" }}>
-                  <p>{featured.description}</p>
-                  <p>This treatment begins with a comprehensive skin assessment, followed by a tailored protocol using pharmaceutical-grade actives. Deep cleanse, exfoliation, extractions, mask, and a lymphatic facial massage are standard, everything else is specific to you.</p>
-                  <p>Results are visible from the first session. With regular monthly visits, clients report sustained improvements in texture, tone, and luminosity that no topical routine alone can achieve.</p>
-                </div>
-                <motion.div whileHover={{ x: 3 }} transition={{ duration: 0.2 }} className="self-start mt-10">
-                  <Link
-                    href={`/booking?service=${featured.id}`}
-                    className="inline-flex items-center gap-2.5 font-body text-[0.8rem] tracking-[0.12em] uppercase text-ivory bg-rose-gold hover:bg-rose-gold-dark rounded-pill px-8 py-4 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
-                  >
-                    Book This Service
-                    <motion.svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden animate={{ x: [0, 3, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}><path d="M1 5H13M9 1L13 5L9 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></motion.svg>
-                  </Link>
-                </motion.div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ── Process strip ── */}
-        <section className="section-py-sm" style={{ background: "#F0EBE0" }}>
+        <section aria-labelledby="visit-title" className="section-py bg-plum text-white">
           <div className="container-luxury">
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={VP}
-              transition={{ duration: 0.5 }}
-              className="font-body text-[0.65rem] tracking-[0.3em] uppercase text-rose-gold-deep mb-10 text-center"
-            >
-              How Every Visit Works
-            </motion.p>
-            <motion.div
-              variants={container}
-              initial="hidden"
-              whileInView="visible"
-              viewport={VP}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8"
-            >
-              {PROCESS_STEPS.map((step) => (
-                <motion.div key={step.num} variants={item} className="flex flex-col gap-3">
-                  <span className="font-display font-light text-rose-gold/50" style={{ fontSize: "2.25rem", lineHeight: 1 }}>{step.num}</span>
-                  <div className="h-px w-8 bg-rose-gold/30" />
-                  <h3 className="font-display font-light text-plum text-xl">{step.label}</h3>
-                  <p className="font-body text-sm text-charcoal/65 leading-relaxed">{step.body}</p>
-                </motion.div>
+            <h2 id="visit-title" className="font-display text-[clamp(2rem,3.6vw,3.25rem)]">How a visit goes</h2>
+            <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {VISIT.map((v) => (
+                <li key={v.label} className="border-t border-rose-gold pt-4">
+                  <h3 className="font-display text-2xl">{v.label}</h3>
+                  <p className="mt-2 leading-relaxed">{v.body}</p>
+                </li>
               ))}
-            </motion.div>
+            </ol>
           </div>
         </section>
-
-        {/* ── Full service menu ── */}
-        <section className="section-py" style={{ background: "#FAF7F2" }}>
-          <div className="container-luxury">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VP}
-              transition={{ duration: 0.55, ease: EASE }}
-              className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12"
-            >
-              <div>
-                <p className="font-body text-[0.65rem] tracking-[0.3em] uppercase text-rose-gold-deep mb-3">Full Menu</p>
-                <h2 className="font-display font-light text-plum" style={{ fontSize: "clamp(1.75rem,3.5vw,2.75rem)" }}>All Services</h2>
-              </div>
-              <p className="font-body text-sm text-charcoal/65 max-w-xs leading-relaxed">All services include a complimentary consultation.</p>
-            </motion.div>
-
-            <motion.div
-              variants={container}
-              initial="hidden"
-              whileInView="visible"
-              viewport={VP}
-              className="grid grid-cols-1 md:grid-cols-2 gap-4"
-            >
-              {rest.map((s) => (
-                <motion.article
-                  key={s.id}
-                  variants={item}
-                  id={s.id}
-                  className="group relative rounded-[20px] overflow-hidden"
-                  style={{ boxShadow: "0 2px 8px rgba(28,11,46,0.06)" }}
-                  whileHover={{ y: -3, boxShadow: "0 8px 24px rgba(28,11,46,0.12)" }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <div className="absolute left-0 inset-y-0 w-1.5" style={{ background: SERVICE_BG[s.id] }} aria-hidden />
-                  <div className="ml-1.5 p-7 md:p-8 bg-ivory flex flex-col gap-4">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <span className="font-body text-[0.62rem] tracking-[0.24em] uppercase text-rose-gold-deep">{s.category}</span>
-                        <h3 className="font-display font-light text-plum mt-1.5 leading-tight" style={{ fontSize: "clamp(1.3rem,2vw,1.75rem)" }}>{s.name}</h3>
-                        <p className="font-display italic text-charcoal/65 mt-1" style={{ fontSize: "clamp(0.875rem,1.1vw,1rem)" }}>{s.tagline}</p>
-                      </div>
-                      <div className="text-right shrink-0 pt-0.5">
-                        <p className="font-display font-light text-plum" style={{ fontSize: "clamp(1.35rem,2vw,1.75rem)" }}>{s.priceFrom}</p>
-                        <p className="font-body text-xs text-charcoal/65 mt-1">{s.duration}</p>
-                      </div>
-                    </div>
-                    <p className="font-body text-sm text-charcoal/65 leading-[1.75]">{s.description}</p>
-                    <div className="flex items-center justify-between pt-1">
-                      <Link
-                        href={`/booking?service=${s.id}`}
-                        className="group/link inline-flex items-center gap-2 font-body text-[0.75rem] tracking-[0.15em] uppercase text-rose-gold-deep hover:text-plum transition-colors duration-300 border-b border-rose-gold/25 hover:border-rose-gold/60 pb-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-gold"
-                      >
-                        Inquire
-                        <svg width="11" height="8" viewBox="0 0 11 8" fill="none" aria-hidden className="transition-transform duration-200 group-hover/link:translate-x-1"><path d="M1 4H10M7 1L10 4L7 7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                      </Link>
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ── Closing CTA ── */}
-        <motion.section
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
-          transition={{ duration: 0.6 }}
-          className="section-py-sm text-center"
-          style={{ background: "#1C0B2E" }}
-        >
-          <div className="container-luxury max-w-xl mx-auto">
-            <p className="font-body text-[0.65rem] tracking-[0.3em] uppercase text-rose-gold mb-4">Ready?</p>
-            <h2 className="font-display font-light text-ivory mb-8" style={{ fontSize: "clamp(1.75rem,3.5vw,2.75rem)" }}>Your appointment is waiting.</h2>
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} style={{ display: "inline-flex" }}>
-              <Link
-                href="/booking"
-                className="inline-flex items-center gap-2.5 font-body text-[0.82rem] tracking-[0.12em] uppercase text-ivory bg-rose-gold hover:bg-rose-gold-dark rounded-pill px-10 py-4 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
-              >
-                Reserve a Visit
-              </Link>
-            </motion.div>
-          </div>
-        </motion.section>
       </main>
       <Footer />
     </>

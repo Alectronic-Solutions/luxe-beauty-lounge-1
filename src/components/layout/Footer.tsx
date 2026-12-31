@@ -43,16 +43,6 @@ export function Footer() {
     <>
     <footer className="relative bg-plum overflow-hidden" aria-label="Site footer">
       {/* Ambient glow */}
-      <div
-        className="pointer-events-none absolute top-0 right-0 w-[500px] h-[500px] opacity-[0.05] rounded-full"
-        style={{ background: "radial-gradient(circle,#C8956C 0%,transparent 70%)", filter: "blur(80px)", transform: "translate(30%,-30%)" }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 left-0 w-[400px] h-[400px] opacity-[0.04] rounded-full"
-        style={{ background: "radial-gradient(circle,#F5E6C8 0%,transparent 70%)", filter: "blur(80px)", transform: "translate(-30%,30%)" }}
-        aria-hidden
-      />
 
       {/* Top gradient rule */}
       <div
@@ -69,11 +59,11 @@ export function Footer() {
         <div className="container-luxury py-10 md:py-12">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
-              <p className="font-display font-light text-ivory text-xl md:text-2xl leading-tight">
+              <p className="font-display text-ivory text-xl md:text-2xl leading-tight">
                 Stay in the know.{" "}
-                <span className="italic text-rose-gold">Seasonal updates, first access.</span>
+                Seasonal updates, first access.
               </p>
-              <p className="font-body text-sm text-ivory/55 mt-1.5">No noise. Just what matters. Unsubscribe any time.</p>
+              <p className="font-body text-sm text-ivory mt-1.5">No noise. Just what matters. Unsubscribe any time.</p>
             </div>
             <form
               className="flex-shrink-0 w-full md:w-auto"
@@ -88,11 +78,11 @@ export function Footer() {
                   required
                   placeholder="Your email address"
                   aria-label="Email address for newsletter"
-                  className="flex-1 min-w-0 bg-transparent px-5 py-3 font-body text-sm text-ivory placeholder:text-ivory/55 outline-none"
+                  className="flex-1 min-w-0 bg-transparent px-5 py-3 font-body text-sm text-ivory placeholder:text-ivory outline-none"
                 />
                 <button
                   type="submit"
-                  className="btn-primary shrink-0 text-[0.75rem] px-5 py-3 rounded-none rounded-r-pill focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne"
+                  className="btn-primary shrink-0 text-[0.95rem] px-5 py-3 rounded-none rounded-r-pill focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne"
                   style={{ borderRadius: "0 9999px 9999px 0" }}
                 >
                   Subscribe
@@ -112,18 +102,18 @@ export function Footer() {
             <Link
               href="/"
               className="group inline-flex items-baseline gap-0 mb-5"
-              aria-label="Luxe Beauty Lounge home"
+             
             >
-              <span className="font-display text-[1.6rem] font-light tracking-[0.03em] text-ivory group-hover:text-champagne transition-colors duration-300">
+              <span className="font-display text-[1.6rem] text-ivory group-hover:text-champagne transition-colors duration-300">
                 Luxe
               </span>
               <span className="mx-2 self-stretch w-px bg-rose-gold/50 translate-y-[3px]" aria-hidden />
-              <span className="font-display text-[1.6rem] font-light italic tracking-[0.02em] text-rose-gold group-hover:text-champagne transition-colors duration-300">
+              <span className="font-display text-[1.6rem] italic text-rose-gold group-hover:text-champagne transition-colors duration-300">
                 Beauty
               </span>
             </Link>
 
-            <p className="font-body text-[0.82rem] text-ivory/50 leading-[1.75] max-w-[220px] mx-auto md:mx-0">
+            <p className="font-body text-[0.95rem] text-ivory leading-[1.75] max-w-[220px] mx-auto md:mx-0">
               An elevated beauty experience crafted for those who expect the exceptional.
             </p>
 
@@ -138,7 +128,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Follow on ${label}`}
-                    className="flex items-center justify-center w-12 h-12 rounded-full text-ivory/55 hover:text-rose-gold border border-ivory/10 hover:border-rose-gold/30 transition-all duration-300 hover:scale-105"
+                    className="flex items-center justify-center w-12 h-12 rounded-full text-ivory hover:text-rose-gold border border-ivory/10 hover:border-rose-gold/30 transition-all duration-300 hover:scale-105"
                     style={{ transition: "color 300ms,border-color 300ms,transform 200ms" }}
                   >
                     {Icon && <Icon />}
@@ -151,7 +141,7 @@ export function Footer() {
 
           {/* Col 2: Navigation */}
           <div className="pt-8 border-t border-ivory/[0.07] lg:pt-0 lg:border-t-0">
-            <p className="font-body text-[0.62rem] tracking-[0.28em] uppercase text-rose-gold/70 mb-5">
+            <p className="font-body text-[0.95rem] text-rose-gold-light mb-5">
               Navigate
             </p>
             <ul className="space-y-1" role="list">
@@ -159,7 +149,7 @@ export function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="group inline-flex items-center gap-2 py-1.5 font-body text-[0.85rem] text-ivory/60 hover:text-ivory transition-colors duration-300"
+                    className="group inline-flex items-center gap-2 py-1.5 font-body text-[0.95rem] text-ivory hover:text-ivory transition-colors duration-300"
                   >
                     <span className="hidden md:inline-block w-3 h-px bg-rose-gold/0 group-hover:bg-rose-gold/70 transition-all duration-300 group-hover:w-4" aria-hidden />
                     {label}
@@ -169,7 +159,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/booking"
-                  className="group inline-flex items-center gap-2 py-1.5 font-body text-[0.85rem] text-rose-gold hover:text-rose-gold-light transition-colors duration-300"
+                  className="group inline-flex items-center gap-2 py-1.5 font-body text-[0.95rem] text-rose-gold hover:text-rose-gold-light transition-colors duration-300"
                 >
                   <span className="hidden md:inline-block w-3 h-px bg-rose-gold/50 group-hover:bg-rose-gold transition-all duration-300 group-hover:w-4" aria-hidden />
                   Book Now
@@ -180,7 +170,7 @@ export function Footer() {
 
           {/* Col 3: Services */}
           <div className="pt-8 border-t border-ivory/[0.07] lg:pt-0 lg:border-t-0">
-            <p className="font-body text-[0.62rem] tracking-[0.28em] uppercase text-rose-gold/70 mb-5">
+            <p className="font-body text-[0.95rem] text-rose-gold-light mb-5">
               Services
             </p>
             <ul className="space-y-1" role="list">
@@ -188,7 +178,7 @@ export function Footer() {
                 <li key={s.id}>
                   <Link
                     href={`/services#${s.id}`}
-                    className="group inline-flex items-center gap-2 py-1.5 font-body text-[0.85rem] text-ivory/60 hover:text-ivory transition-colors duration-300"
+                    className="group inline-flex items-center gap-2 py-1.5 font-body text-[0.95rem] text-ivory hover:text-ivory transition-colors duration-300"
                   >
                     <span className="hidden md:inline-block w-3 h-px bg-rose-gold/0 group-hover:bg-rose-gold/70 transition-all duration-300 group-hover:w-4" aria-hidden />
                     {s.name}
@@ -200,15 +190,15 @@ export function Footer() {
 
           {/* Col 4: Contact + hours */}
           <div className="col-span-2 lg:col-span-1 pt-8 border-t border-ivory/[0.07] lg:pt-0 lg:border-t-0">
-            <p className="font-body text-[0.62rem] tracking-[0.28em] uppercase text-rose-gold/70 mb-5">
+            <p className="font-body text-[0.95rem] text-rose-gold-light mb-5">
               Find Us
             </p>
 
             <div className="sm:grid sm:grid-cols-2 lg:block gap-x-6">
-              <address className="not-italic space-y-3 font-body text-[0.85rem] text-ivory/60">
+              <address className="not-italic space-y-3 font-body text-[0.95rem] text-ivory">
                 <div className="leading-relaxed">
-                  <p className="text-ivory/85">{CONTACT_INFO.area}</p>
-                  <p className="text-[0.78rem] text-ivory/50 mt-1 max-w-[260px]">
+                  <p className="text-ivory">{CONTACT_INFO.area}</p>
+                  <p className="text-[0.95rem] text-ivory mt-1 max-w-[260px]">
                     Private studio. Address shared with your booking confirmation.
                   </p>
                 </div>
@@ -225,11 +215,11 @@ export function Footer() {
               </address>
 
               {/* Hours */}
-              <div className="mt-6 pt-5 border-t border-ivory/[0.07] sm:mt-0 sm:pt-0 sm:border-t-0 lg:mt-6 lg:pt-5 lg:border-t space-y-1 font-body text-[0.8rem] text-ivory/60 leading-relaxed">
+              <div className="mt-6 pt-5 border-t border-ivory/[0.07] sm:mt-0 sm:pt-0 sm:border-t-0 lg:mt-6 lg:pt-5 lg:border-t space-y-1 font-body text-[0.95rem] text-ivory leading-relaxed">
                 <p>{CONTACT_INFO.hours.weekday}</p>
                 <p>{CONTACT_INFO.hours.saturday}</p>
                 <p>{CONTACT_INFO.hours.sunday}</p>
-                <p className="text-ivory/50">Closed Mondays</p>
+                <p className="text-ivory">Closed Mondays</p>
               </div>
             </div>
           </div>
@@ -240,7 +230,7 @@ export function Footer() {
         <div className="pt-8 flex justify-center">
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="group flex items-center gap-2 font-body text-[0.72rem] tracking-[0.18em] uppercase text-ivory/50 hover:text-rose-gold transition-colors duration-300 focus-visible:text-rose-gold py-2"
+            className="group flex items-center gap-2 font-body text-[0.95rem] text-ivory hover:text-rose-gold transition-colors duration-300 focus-visible:text-rose-gold py-2"
             aria-label="Back to top"
           >
             <svg
@@ -262,20 +252,20 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-4 text-[0.72rem] text-center lg:text-left">
-          <p className="text-ivory/50 tracking-wide">
+        <div className="pt-6 flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-4 text-[0.95rem] text-center lg:text-left">
+          <p className="text-ivory ">
             &copy; {new Date().getFullYear()} Luxe Beauty Lounge. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-5 text-ivory/60">
+          <div className="flex items-center gap-5 text-ivory">
             <Link href="/privacy-policy" className="py-2 hover:text-ivory transition-colors duration-300">Privacy Policy</Link>
             <span aria-hidden>·</span>
             <Link href="/terms-of-service" className="py-2 hover:text-ivory transition-colors duration-300">Terms of Service</Link>
           </div>
 
-          <p className="text-ivory/55">
+          <p className="text-ivory">
             Portfolio demo by{" "}
-            <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="text-ivory/55 hover:text-champagne/80 transition-colors duration-300">
+            <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="text-ivory hover:text-champagne transition-colors duration-300">
               Alectronic Solutions
             </a>
           </p>

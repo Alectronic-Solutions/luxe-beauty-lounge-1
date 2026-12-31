@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { FloatingBookButton } from "@/components/layout/FloatingBookButton";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { assetPath } from "@/lib/assetPath";
-import { SITE_URL, canonical } from "@/lib/site";
+import { BASE_PATH, SITE_URL, canonical } from "@/lib/site";
+import { DemoChat } from "@/components/DemoChat";
 import DemoNotice from "./DemoNotice";
 
 const fraunces = Fraunces({
@@ -97,10 +97,34 @@ export default function RootLayout({
           Skip to main content
         </a>
         <MotionProvider>
-          <CustomCursor />
           {children}
           <DemoNotice />
           <FloatingBookButton />
+          <DemoChat
+            site="luxe-beauty"
+            name="Luxe Beauty Lounge"
+            note="AI assistant for a fictional salon. It can make mistakes, and it cannot hold an appointment."
+            greeting="Hello. Tell me what you have in mind and how long you have, and I'll suggest something from the menu."
+            starters={["I have 90 minutes on Saturday", "What does balayage cost?", "Do you do bridal parties?"]}
+            base={BASE_PATH}
+            pages={{
+              "/services": "the Services page",
+              "/booking": "the Booking page",
+              "/gallery": "the Gallery",
+              "/about": "the About page",
+            }}
+            theme={{
+              "--chat-main": "#1C0B2E",
+              "--chat-on-main": "#FFFFFF",
+              "--chat-paper": "#FFFFFF",
+              "--chat-card": "#EFE4EC",
+              "--chat-ink": "#1C0B2E",
+              "--chat-line": "rgb(28 11 46 / 0.25)",
+              "--chat-radius": "18px",
+              "--chat-font": "var(--font-dm-sans), system-ui, sans-serif",
+              "--chat-head-font": "var(--font-cormorant), Georgia, serif",
+            }}
+          />
         </MotionProvider>
       </body>
     </html>

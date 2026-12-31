@@ -62,7 +62,7 @@ export function ThankYouModal({
               tabIndex={-1}
               className="pointer-events-auto w-full max-w-md rounded-2xl p-8 sm:p-10 text-center relative outline-none"
               style={{
-                background: "#FAF7F2",
+                background: "#FBF8FB",
                 boxShadow: "0 32px 80px rgba(28,11,46,0.35)",
               }}
             >
@@ -70,7 +70,7 @@ export function ThankYouModal({
               <button
                 onClick={onClose}
                 aria-label="Close"
-                className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center text-charcoal/65 hover:text-charcoal/70 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-gold rounded-full"
+                className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center text-charcoal hover:text-charcoal transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-gold rounded-full"
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
                   <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -87,7 +87,7 @@ export function ThankYouModal({
                 </svg>
               </div>
 
-              <h2 id="modal-title" className="font-display font-light text-plum leading-tight" style={{ fontSize: "clamp(1.75rem, 4vw, 2.25rem)" }}>
+              <h2 id="modal-title" className="font-display text-plum leading-tight" style={{ fontSize: "clamp(1.75rem, 4vw, 2.25rem)" }}>
                 {title}
               </h2>
 
@@ -96,7 +96,7 @@ export function ThankYouModal({
                 <div className="w-1 h-1 rounded-full bg-rose-gold/50" />
               </div>
 
-              <p className="font-body text-charcoal/65 leading-relaxed text-[0.95rem]">
+              <p className="font-body text-charcoal leading-relaxed text-[0.95rem]">
                 {message}
               </p>
 

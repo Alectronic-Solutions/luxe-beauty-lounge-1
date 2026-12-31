@@ -149,22 +149,12 @@ export const GALLERY_ITEMS = [
 export const GALLERY_CATEGORIES = ["All", "Skin", "Hair", "Bridal", "Brow & Lash", "Body", "Nails"] as const;
 
 export const TEAM = [
-  { name: "Isabelle Laurent",    role: "Founder & Creative Director",  specialty: "Advanced Skin Treatments",        years: "12+ yrs",  bg: "linear-gradient(155deg,#2e1249 0%,#1C0B2E 50%,#0e0517 100%)",  src: "/images/team/team-1.webp" },
-  { name: "Maelle Fontaine",     role: "Senior Colorist",              specialty: "Balayage & Color Correction",     years: "9 yrs",    bg: "linear-gradient(145deg,#1a1010 0%,#2d2020 55%,#1a1210 100%)",  src: "/images/team/team-2.webp" },
-  { name: "Suki Nakamura",       role: "Brow & Lash Artist",           specialty: "Brow Architecture & Lash Lifting",years: "7 yrs",   bg: "linear-gradient(145deg,#2e1249 0%,#1C0B2E 60%,#0e0517 100%)",  src: "/images/team/team-3.webp" },
-  { name: "Dominique Castillo",  role: "Nail Artist",                  specialty: "Gel & Hard Gel Extensions",       years: "6 yrs",   bg: "linear-gradient(135deg,#8B4A2A 0%,#C8956C 50%,#E8C49A 100%)",  src: "/images/team/team-4.webp" },
-  { name: "Rania Khalil",        role: "Body & Wellness Specialist",   specialty: "Wraps, Firming & Lymphatics",     years: "5 yrs",   bg: "linear-gradient(145deg,#2a1a0e 0%,#1a1008 60%,#0d0804 100%)",  src: "/images/team/team-5.webp" },
-  { name: "Celine Moreau",       role: "Skin Therapist",               specialty: "Chemical Peels & Acne Protocols", years: "4 yrs",   bg: "linear-gradient(155deg,#2e1249 0%,#3d1a2e 55%,#1a0a1a 100%)",  src: "/images/team/team-6.webp" },
-] as const;
-
-// Self-hosted, compressed loops (see public/videos/). Kept as basePath-relative
-// paths, the Hero wraps each in assetPath() so they resolve under the deploy
-// subpath. Previously these were hot-linked from pexels.com, which added ~8 MB
-// of uncacheable third-party traffic on the critical path.
-export const HERO_VIDEOS = [
-  "/videos/hero-1.mp4",
-  "/videos/hero-2.mp4",
-  "/videos/hero-3.mp4",
+  { name: "Isabelle Laurent",    role: "Founder & Creative Director",  specialty: "Advanced Skin Treatments",  src: "/images/team/team-1.webp" },
+  { name: "Maelle Fontaine",     role: "Senior Colorist",              specialty: "Balayage & Color Correction",  src: "/images/team/team-2.webp" },
+  { name: "Suki Nakamura",       role: "Brow & Lash Artist",           specialty: "Brow Architecture & Lash Lifting",  src: "/images/team/team-3.webp" },
+  { name: "Dominique Castillo",  role: "Nail Artist",                  specialty: "Gel & Hard Gel Extensions",  src: "/images/team/team-4.webp" },
+  { name: "Rania Khalil",        role: "Body & Wellness Specialist",   specialty: "Wraps, Firming & Lymphatics",  src: "/images/team/team-5.webp" },
+  { name: "Celine Moreau",       role: "Skin Therapist",               specialty: "Chemical Peels & Acne Protocols",  src: "/images/team/team-6.webp" },
 ] as const;
 
 export const SOCIAL_LINKS = [

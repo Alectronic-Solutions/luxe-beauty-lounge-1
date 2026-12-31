@@ -11,19 +11,11 @@ import { ThankYouModal } from "@/components/ui/ThankYouModal";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const VP = { once: true, amount: 0.15 } as const;
 
-const container = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
-};
-const item = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-};
 
-const LABEL = "block font-body text-[0.62rem] tracking-[0.26em] uppercase text-charcoal/70 mb-3";
+const LABEL = "block font-body text-[0.95rem] text-charcoal mb-3";
 const FIELD =
-  "w-full bg-transparent border-0 border-b border-charcoal/20 focus:border-rose-gold outline-none py-2.5 font-body text-[0.9375rem] text-charcoal placeholder:text-charcoal/40 transition-colors duration-300";
-const EYEBROW = "font-body text-[0.6rem] tracking-[0.28em] uppercase text-rose-gold-deep mb-2";
+  "w-full bg-transparent border-0 border-b border-charcoal/20 focus:border-rose-gold outline-none py-2.5 font-body text-[0.9375rem] text-charcoal placeholder:text-charcoal transition-colors duration-300";
+const EYEBROW = "font-body text-[0.95rem] text-rose-gold-deep mb-2";
 
 /* ── Service-area map: shows the town, not a street address ── */
 function AreaMap() {
@@ -42,7 +34,7 @@ function AreaMap() {
           style={{ filter: "grayscale(0.4) sepia(0.15) saturate(0.85)" }}
         />
         <div
-          className="pointer-events-none absolute top-3 left-3 rounded-pill px-3 py-1.5 font-body text-[0.6rem] tracking-[0.2em] uppercase text-champagne"
+          className="pointer-events-none absolute top-3 left-3 rounded-pill px-3 py-1.5 font-body text-[0.95rem] text-champagne"
           style={{ background: "rgba(28,11,46,0.82)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)" }}
         >
           {CONTACT_INFO.areaShort} &middot; {CONTACT_INFO.region}
@@ -50,14 +42,14 @@ function AreaMap() {
       </div>
       <div className="bg-ivory px-5 py-4 border-t border-champagne-dark/30">
         <p className={EYEBROW}>Clients visit from</p>
-        <p className="font-body text-[0.8rem] text-charcoal/70 leading-relaxed">
+        <p className="font-body text-[0.95rem] text-charcoal leading-relaxed">
           {CONTACT_INFO.areasServed.join(" · ")} and beyond
         </p>
         <a
           href={AREA_MAP_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1.5 py-1 font-body text-[0.68rem] tracking-[0.14em] uppercase text-rose-gold-dark hover:text-plum transition-colors duration-300"
+          className="mt-3 inline-flex items-center gap-1.5 py-1 font-body text-[0.95rem] text-rose-gold-deep hover:text-plum transition-colors duration-300"
         >
           Open in Google Maps
           <span className="sr-only"> (opens in a new tab)</span>
@@ -71,7 +63,7 @@ function AreaMap() {
 }
 
 const ChevronSvg = () => (
-  <svg width="10" height="6" viewBox="0 0 10 6" fill="none" className="absolute right-0 bottom-3.5 pointer-events-none text-charcoal/65" aria-hidden>
+  <svg width="10" height="6" viewBox="0 0 10 6" fill="none" className="absolute right-0 bottom-3.5 pointer-events-none text-charcoal" aria-hidden>
     <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -89,7 +81,6 @@ const FAQS = [
 function FaqItem({ faq, isOpen, onToggle, index }: { faq: typeof FAQS[number]; isOpen: boolean; onToggle: () => void; index: number }) {
   return (
     <motion.div
-      variants={item}
       className="border-b border-ivory/[0.08]"
     >
       <button
@@ -99,19 +90,18 @@ function FaqItem({ faq, isOpen, onToggle, index }: { faq: typeof FAQS[number]; i
       >
         <div className="flex items-start gap-4">
           <span
-            className="font-display font-light mt-0.5 shrink-0"
-            style={{ fontSize: "1.1rem", color: "rgba(200,149,108,0.4)", lineHeight: 1.4 }}
+            className="font-display mt-0.5 shrink-0"
+            style={{ fontSize: "1.1rem", color: "#D9AE90", lineHeight: 1.4 }}
           >
             {String(index + 1).padStart(2, "0")}
           </span>
-          <p className="font-display font-light text-ivory group-hover:text-champagne transition-colors duration-200" style={{ fontSize: "clamp(1rem, 1.4vw, 1.2rem)", lineHeight: 1.4 }}>
+          <p className="font-display text-ivory group-hover:text-champagne transition-colors duration-200" style={{ fontSize: "clamp(1rem, 1.4vw, 1.2rem)", lineHeight: 1.4 }}>
             {faq.q}
           </p>
         </div>
         <motion.span
-          animate={{ rotate: isOpen ? 45 : 0 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="shrink-0 mt-1.5 w-5 h-5 flex items-center justify-center rounded-full border border-ivory/15 text-ivory/55 group-hover:border-rose-gold/40 group-hover:text-rose-gold transition-colors duration-200"
+          className="shrink-0 mt-1.5 w-5 h-5 flex items-center justify-center rounded-full border border-ivory/15 text-ivory group-hover:border-rose-gold/40 group-hover:text-rose-gold transition-colors duration-200"
           aria-hidden
         >
           <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
@@ -124,13 +114,11 @@ function FaqItem({ faq, isOpen, onToggle, index }: { faq: typeof FAQS[number]; i
         {isOpen && (
           <motion.div
             key="answer"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
             className="overflow-hidden"
           >
-            <p className="font-body text-sm text-ivory/55 leading-[1.8] pb-6 pl-9 max-w-2xl">
+            <p className="font-body text-sm text-ivory leading-[1.8] pb-6 pl-9 max-w-2xl">
               {faq.answer}
             </p>
           </motion.div>
@@ -158,25 +146,22 @@ export default function BookingPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <PageHeader
-          eyebrow="Reservations"
           title="Your visit starts with a conversation."
           subtitle="Send us a message and we'll respond within one business day to confirm availability and discuss what you're looking for."
         />
 
         {/* ── Main form section ── */}
-        <section className="section-py" style={{ background: "#FAF7F2" }}>
+        <section className="section-py" style={{ background: "#FBF8FB" }}>
           <div className="container-luxury">
             <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] xl:grid-cols-[380px_1fr] gap-12 xl:gap-20 items-start">
 
               {/* ── Form (first on phones, right column on desktop) ── */}
               <motion.div
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
                 viewport={VP}
                 transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
                 className="lg:order-2"
               >
-                <p className="font-body text-[0.65rem] tracking-[0.3em] uppercase text-rose-gold-deep mb-8">Inquiry Form</p>
+                <p className="font-body text-[0.95rem] text-rose-gold-deep mb-8">Ask for a time</p>
                 <form
                   className="space-y-8"
                   onSubmit={(e) => {
@@ -212,7 +197,7 @@ export default function BookingPage() {
                         name="service"
                         value={service}
                         onChange={(e) => setService(e.target.value)}
-                        className={`${FIELD} appearance-none cursor-pointer pr-6 ${service ? "" : "text-charcoal/55"}`}
+                        className={`${FIELD} appearance-none cursor-pointer pr-6 ${service ? "" : "text-charcoal"}`}
                       >
                         <option value="">Select a service</option>
                         {SERVICES.map((s) => (<option key={s.id} value={s.name}>{s.name}</option>))}
@@ -235,33 +220,30 @@ export default function BookingPage() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="btn-primary w-full py-4 justify-center text-[0.85rem] tracking-[0.12em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
+                      className="btn-primary w-full py-4 justify-center text-[0.95rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
                     >
                       Send Inquiry
                       <svg width="12" height="10" viewBox="0 0 12 10" fill="none" className="inline-block ml-2" aria-hidden>
                         <path d="M1 5H11M7 1L11 5L7 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </button>
-                    <p className="text-center font-body text-xs text-charcoal/65 mt-4 tracking-wide">We respond to all inquiries within one business day.</p>
+                    <p className="text-center font-body text-[0.95rem] text-charcoal mt-4 ">We respond to all inquiries within one business day.</p>
                   </div>
                 </form>
               </motion.div>
 
               {/* ── Contact info + area map ── */}
               <motion.div
-                variants={container}
-                initial="hidden"
-                whileInView="visible"
                 viewport={VP}
                 className="lg:order-1 lg:sticky lg:top-[calc(var(--nav-h,72px)+2rem)] space-y-8"
               >
-                <motion.div variants={item}>
-                  <h2 className="font-display font-light text-plum mb-6" style={{ fontSize: "clamp(1.5rem,2.5vw,2rem)" }}>Find us</h2>
-                  <div className="grid grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-6 font-body text-sm text-charcoal/70 leading-relaxed">
+                <motion.div>
+                  <h2 className="font-display text-plum mb-6" style={{ fontSize: "clamp(1.5rem,2.5vw,2rem)" }}>Find us</h2>
+                  <div className="grid grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-6 font-body text-sm text-charcoal leading-relaxed">
                     <div className="col-span-2 lg:col-span-1">
                       <p className={EYEBROW}>Location</p>
                       <p className="text-charcoal">{CONTACT_INFO.area}</p>
-                      <p className="text-[0.8rem] text-charcoal/60 mt-1">{CONTACT_INFO.addressNote}</p>
+                      <p className="text-[0.95rem] text-charcoal mt-1">{CONTACT_INFO.addressNote}</p>
                     </div>
                     <div>
                       <p className={EYEBROW}>Phone</p>
@@ -273,7 +255,7 @@ export default function BookingPage() {
                         <p>{CONTACT_INFO.hours.weekday}</p>
                         <p>{CONTACT_INFO.hours.saturday}</p>
                         <p>{CONTACT_INFO.hours.sunday}</p>
-                        <p className="text-charcoal/55 text-xs pt-0.5">Closed Mondays</p>
+                        <p className="text-charcoal text-[0.95rem] pt-0.5">Closed Mondays</p>
                       </div>
                     </div>
                     <div className="col-span-2 lg:col-span-1">
@@ -283,13 +265,12 @@ export default function BookingPage() {
                   </div>
                 </motion.div>
 
-                <motion.div variants={item}>
+                <motion.div>
                   <AreaMap />
                 </motion.div>
 
                 {/* Quick response promise */}
                 <motion.div
-                  variants={item}
                   className="rounded-[16px] p-5 flex items-start gap-4"
                   style={{ background: "rgba(200,149,108,0.08)", border: "1px solid rgba(200,149,108,0.18)" }}
                 >
@@ -300,8 +281,8 @@ export default function BookingPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="font-body text-[0.8rem] font-medium text-charcoal tracking-wide">Response within one business day</p>
-                    <p className="font-body text-[0.78rem] text-charcoal/65 mt-0.5 leading-snug">We personally review every inquiry and follow up by phone or email.</p>
+                    <p className="font-body text-[0.95rem] font-medium text-charcoal ">Response within one business day</p>
+                    <p className="font-body text-[0.95rem] text-charcoal mt-0.5 leading-snug">We personally review every inquiry and follow up by phone or email.</p>
                   </div>
                 </motion.div>
               </motion.div>
@@ -313,13 +294,9 @@ export default function BookingPage() {
         <section className="section-py" style={{ background: "#1C0B2E" }}>
           <div className="container-luxury max-w-3xl mx-auto">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.55 }}>
-              <p className="font-body text-[0.65rem] tracking-[0.3em] uppercase text-rose-gold mb-4">Good to Know</p>
-              <h2 className="font-display font-light text-ivory mb-12" style={{ fontSize: "clamp(1.75rem,3.5vw,2.5rem)" }}>Frequently asked questions</h2>
+              <h2 className="font-display text-ivory mb-12" style={{ fontSize: "clamp(1.75rem,3.5vw,2.5rem)" }}>Frequently asked questions</h2>
             </motion.div>
             <motion.div
-              variants={container}
-              initial="hidden"
-              whileInView="visible"
               viewport={VP}
             >
               {FAQS.map((faq, i) => (
@@ -335,14 +312,12 @@ export default function BookingPage() {
 
             {/* Closing note */}
             <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
               viewport={VP}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="mt-12 font-body text-sm text-ivory/55 text-center leading-relaxed"
+              className="mt-12 font-body text-sm text-ivory text-center leading-relaxed"
             >
               Still have questions? Call us at{" "}
-              <a href={CONTACT_INFO.phoneHref} className="text-ivory/80 underline underline-offset-4 decoration-rose-gold/40 hover:text-ivory transition-colors duration-200">
+              <a href={CONTACT_INFO.phoneHref} className="text-ivory underline underline-offset-4 decoration-rose-gold/40 hover:text-ivory transition-colors duration-200">
                 {CONTACT_INFO.phone}
               </a>
             </motion.p>

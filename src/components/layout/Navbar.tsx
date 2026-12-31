@@ -7,11 +7,9 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { NAV_LINKS, CONTACT_INFO } from "@/lib/constants";
 import { assetPath } from "@/lib/assetPath";
-import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(72);
   // trailingSlash: true means the path can arrive as "/services/" or "/services"
@@ -22,14 +20,6 @@ export function Navbar() {
   // Trap focus in the open mobile menu, close on Escape, and return focus to
   // the hamburger button when it closes.
   useFocusTrap(menuRef, menuOpen, () => setMenuOpen(false));
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 56);
-    // Run once on mount so non-hero pages start solid immediately
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -61,16 +51,10 @@ export function Navbar() {
 
   return (
     <>
-      <motion.header
+      <header
         ref={headerRef}
-        initial={{ y: -90, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ease-in-out ${
-          scrolled ? "nav-solid" : "bg-transparent"
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ease-in-out bg-plum`}
       >
-        <AnnouncementBar />
         <nav
           className="container-luxury h-[72px] flex items-center justify-between"
           aria-label="Main navigation"
@@ -79,21 +63,21 @@ export function Navbar() {
           <Link
             href="/"
             className="group flex items-center gap-3 rounded-md"
-            aria-label="Luxe Beauty Lounge, home"
+            
           >
             <Image
               src={assetPath("/images/logo.webp")}
-              alt="Luxe Beauty Lounge"
+              alt=""
               width={52}
               height={52}
               unoptimized
               className="h-12 w-auto drop-shadow-md"
             />
             <div className="flex flex-col leading-none">
-              <span className="font-display text-[1.25rem] font-light tracking-[0.06em] text-ivory group-hover:text-champagne transition-colors duration-300">
+              <span className="font-display text-[1.25rem] text-ivory group-hover:text-champagne transition-colors duration-300">
                 Luxe Beauty
               </span>
-              <span className="font-body text-[0.6rem] tracking-[0.28em] uppercase text-rose-gold/80 mt-0.5">
+              <span className="font-body text-[0.95rem] text-rose-gold-light mt-0.5">
                 Lounge
               </span>
             </div>
@@ -107,10 +91,10 @@ export function Navbar() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className={`group relative font-body text-[0.8125rem] tracking-[0.12em] uppercase transition-colors duration-300 ${
+                    className={`group relative font-body text-[0.95rem] transition-colors duration-300 ${
                       active
                         ? "text-rose-gold"
-                        : "text-ivory/75 hover:text-ivory"
+                        : "text-ivory hover:text-ivory"
                     }`}
                   >
                     {label}
@@ -133,7 +117,7 @@ export function Navbar() {
           <div className="hidden lg:flex items-center gap-6">
             <a
               href={CONTACT_INFO.phoneHref}
-              className="hidden xl:block font-body text-[0.75rem] tracking-widest text-ivory/60 hover:text-ivory transition-colors duration-300"
+              className="hidden xl:block font-body text-[0.95rem] text-ivory hover:text-ivory transition-colors duration-300"
             >
               {CONTACT_INFO.phone}
             </a>
@@ -156,8 +140,8 @@ export function Navbar() {
             <motion.span
               animate={
                 menuOpen
-                  ? { rotate: 45, y: 7, backgroundColor: "#FAF7F2" }
-                  : { rotate: 0, y: 0, backgroundColor: "#FAF7F2" }
+                  ? { rotate: 45, y: 7, backgroundColor: "#FBF8FB" }
+                  : { rotate: 0, y: 0, backgroundColor: "#FBF8FB" }
               }
               transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
               className="block h-px w-6 mx-auto rounded-full origin-center"
@@ -170,15 +154,15 @@ export function Navbar() {
             <motion.span
               animate={
                 menuOpen
-                  ? { rotate: -45, y: -7, backgroundColor: "#FAF7F2" }
-                  : { rotate: 0, y: 0, backgroundColor: "#FAF7F2" }
+                  ? { rotate: -45, y: -7, backgroundColor: "#FBF8FB" }
+                  : { rotate: 0, y: 0, backgroundColor: "#FBF8FB" }
               }
               transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
               className="block h-px w-6 mx-auto rounded-full origin-center"
             />
           </button>
         </nav>
-      </motion.header>
+      </header>
 
       {/* ── Mobile fullscreen menu ── */}
       <AnimatePresence>
@@ -199,10 +183,6 @@ export function Navbar() {
           >
             {/* Subtle glow accents */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
-              <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full opacity-20"
-                style={{ background: "radial-gradient(circle, #C8956C 0%, transparent 70%)" }} />
-              <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full opacity-15"
-                style={{ background: "radial-gradient(circle, #F5E6C8 0%, transparent 70%)" }} />
             </div>
 
             {/* Nav links */}
@@ -217,7 +197,7 @@ export function Navbar() {
                 >
                   <Link
                     href={href}
-                    className={`block font-display font-light py-3 border-b border-ivory/8 transition-colors duration-200 ${
+                    className={`block font-display py-3 border-b border-ivory/8 transition-colors duration-200 ${
                       pathname === href ? "text-rose-gold" : "text-ivory hover:text-champagne"
                     }`}
                     style={{ fontSize: "clamp(1.6rem, 7vw, 2.2rem)" }}
@@ -252,13 +232,13 @@ export function Navbar() {
             >
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="font-body text-xs text-ivory/60 hover:text-ivory tracking-widest py-2"
+                className="font-body text-[0.95rem] text-ivory hover:text-ivory py-2"
               >
                 {CONTACT_INFO.phone}
               </a>
               <Image
                 src={assetPath("/images/logo.webp")}
-                alt="Luxe Beauty Lounge"
+                alt=""
                 width={36}
                 height={36}
                 unoptimized

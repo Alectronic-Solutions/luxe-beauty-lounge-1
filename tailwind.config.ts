@@ -37,9 +37,10 @@ const config: Config = {
           deep: "#8A5634",
         },
         ivory: {
-          DEFAULT: "#FAF7F2",
-          dark: "#F0EBE0",
+          DEFAULT: "#FBF8FB",
+          dark: "#F1E9F1",
         },
+        blush: "#EFE4EC",
         charcoal: {
           DEFAULT: "#1A1A1A",
           light: "#3A3A3A",

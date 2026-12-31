@@ -28,7 +28,6 @@ export default function GalleryPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <PageHeader
-          eyebrow="Portfolio"
           title="Work that speaks for itself."
           subtitle="Every image is our own work. Nothing staged, nothing filtered beyond standard colour correction."
         />
@@ -54,14 +53,14 @@ export default function GalleryPage() {
                     type="button"
                     onClick={() => setActiveCategory(cat)}
                     aria-pressed={isActive}
-                    className={`shrink-0 font-body text-[0.7rem] tracking-[0.15em] uppercase px-4 py-2.5 rounded-pill transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-gold ${
+                    className={`shrink-0 font-body text-[0.95rem] px-4 py-2.5 rounded-pill transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-gold ${
                       isActive
                         ? "bg-plum text-ivory"
-                        : "text-charcoal/70 hover:text-charcoal border border-charcoal/10 hover:border-charcoal/25 bg-transparent"
+                        : "text-charcoal hover:text-charcoal border border-charcoal/10 hover:border-charcoal/25 bg-transparent"
                     }`}
                   >
                     {cat}
-                    <span className={`ml-1.5 text-[0.62rem] ${isActive ? "text-ivory/60" : "text-charcoal/50"}`}>
+                    <span className={`ml-1.5 text-[0.95rem] ${isActive ? "text-ivory" : "text-charcoal"}`}>
                       {count}
                     </span>
                   </button>
@@ -72,7 +71,7 @@ export default function GalleryPage() {
         </nav>
 
         {/* ── Masonry grid ── */}
-        <section className="section-py" style={{ background: "#EDE8E0" }} aria-label="Gallery">
+        <section className="section-py" style={{ background: "#F1E9F1" }} aria-label="Gallery">
           <div className="container-luxury">
             <p className="sr-only" aria-live="polite">
               Showing {filtered.length} {filtered.length === 1 ? "image" : "images"}
@@ -84,8 +83,6 @@ export default function GalleryPage() {
                   <motion.div
                     key={item.id}
                     layout
-                    initial={{ opacity: 0, scale: 0.97 }}
-                    animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.4, ease: EASE }}
                     className="gallery-item mb-3 md:mb-4"
@@ -100,21 +97,19 @@ export default function GalleryPage() {
 
         {/* ── Closing ── */}
         <motion.section
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
           viewport={VP}
           transition={{ duration: 0.6 }}
           className="section-py-sm text-center"
-          style={{ background: "#FAF7F2" }}
+          style={{ background: "#FBF8FB" }}
         >
           <div className="container-luxury max-w-2xl mx-auto">
-            <p className="font-display text-xl font-light italic text-plum/70">&ldquo;Real work. Real clients. Real results.&rdquo;</p>
-            <p className="font-body text-sm text-charcoal/65 mt-4 leading-relaxed">
+            <p className="font-display text-xl italic text-plum">&ldquo;Real work. Real clients. Real results.&rdquo;</p>
+            <p className="font-body text-sm text-charcoal mt-4 leading-relaxed">
               All work shown is produced in-house by the Luxe Beauty Lounge team.
             </p>
             <Link
               href="/booking"
-              className="btn-primary mt-8 px-8 py-4 text-[0.8rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
+              className="btn-primary mt-8 px-8 py-4 text-[0.95rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
             >
               Book Your Session
             </Link>

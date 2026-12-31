@@ -57,7 +57,6 @@ export function FloatingBookButton() {
             <Link
               href="/booking"
               className="btn-primary px-8 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
-              aria-label="Book an appointment"
               style={{ fontSize: "0.82rem", letterSpacing: "0.1em" }}
             >
               <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden>

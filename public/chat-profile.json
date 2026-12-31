@@ -1,0 +1,35 @@
+{
+ "name": "Luxe Beauty Lounge",
+ "phone": "(908) 555-0144",
+ "tz": "America/New_York",
+ "hours": {
+  "0": [
+   10,
+   16
+  ],
+  "2": [
+   9,
+   19
+  ],
+  "3": [
+   9,
+   19
+  ],
+  "4": [
+   9,
+   19
+  ],
+  "5": [
+   9,
+   19
+  ],
+  "6": [
+   9,
+   18
+  ]
+ },
+ "next": "the Booking page or a call",
+ "pages": "/services/, /booking/, /gallery/, /about/",
+ "rules": "- Prices are starting prices. The exact price comes after the free consultation.\n- When someone says how long they have: 45 to 75 minutes is brows and lashes, 60 to 120 is nails, 60 to 90 is a body treatment, 90 is the Signature Facial, 2 to 4 hours is balayage and color.\n- Allergies, pregnancy, recent peels, retinoids, broken skin or a medical condition: do not say a treatment is safe. Tell them to mention it when booking and to check with their doctor.\n- The street address is only sent with an appointment confirmation.",
+ "facts": "Private studio in downtown Westfield, New Jersey. Closed Mondays. Hours: Tuesday to Friday 9 AM to 7 PM, Saturday 9 AM to 6 PM, Sunday 10 AM to 4 PM.\n\nFrom the services page:\nSix services, done properly\nWe offer fewer than most salons, on purpose. Every first visit starts with a free consultation.\nSignature Facial\nBalayage & Color\nBridal Packages\nBrow & Lash Artistry\nBody Treatments\nNail Artistry\nFrom $185, 90 min\nA bespoke 90-minute treatment addressing your skin's exact needs. We assess, then address: clinical actives and high-touch technique, precisely calibrated.\nCleanse, exfoliation, extractions, mask and a lymphatic massage are always part of it. The rest depends on what we find.\nBook signature facial\nFrom $220, 2, 4 hrs\nHand-painted dimension that moves the way your hair does. From sun-kissed to richly saturated, no two results alike.\nBook balayage & color\nFrom $350, length to suit the party\nFull-service bridal suites for the bride and her party. Trial runs, morning-of prep, and on-site options available.\nBook bridal packages\nFrom $75, 45, 75 min\nPrecision brow mapping, tinting, and lamination. Lash lifts and tints that open the eye without a single strip.\nBook brow & lash artistry\nFrom $130, 60, 90 min\nExfoliating wraps, firming treatments, and targeted massage protocols. Skin that looks as good as it feels.\nBook body treatments\nFrom $65, 60, 120 min\nGel, hard gel extensions, and nail art by artists who take the craft seriously. Not an afterthought. An art form.\nBook nail artistry\nHow a visit goes\nWe talk\nFifteen minutes, free on your first visit. We listen before we touch.\nWe look\nYour skin, your hair, or both, before anything is decided.\nWe work\nOne client per room. Nobody is waiting for you to finish.\nYou leave with a plan\nWhat to do at home, and when it is worth coming back.\n\nFrom the about page:\nSix people, one client per room\nLuxe is not the biggest salon in Westfield. It is the one that never double-books.\nHow it started\nIsabelle Laurent worked as a facialist in New York and at a resort in the Hudson Valley. The part she remembered was never the product. It was whether the person doing the work was paying attention.\nShe moved back to New Jersey to be near family and opened Luxe in 2013, in a converted Victorian just off downtown. The rule on day one was one client per room, and it has not changed.\nThere are six people here now. Each does one thing, and does it all day.\nWho you might see\nIsabelle Laurent\nFounder & Creative Director\nAdvanced Skin Treatments\nMaelle Fontaine\nSenior Colorist\nBalayage & Color Correction\nSuki Nakamura\nBrow & Lash Artist\nBrow Architecture & Lash Lifting\nDominique Castillo\nNail Artist\nGel & Hard Gel Extensions\nRania Khalil\nBody & Wellness Specialist\nWraps, Firming & Lymphatics\nCeline Moreau\nSkin Therapist\nChemical Peels & Acne Protocols\nBook a visit\n\nFrom the booking page:\nYour visit starts with a conversation.\nSend us a message and we'll respond within one business day to confirm availability and discuss what you're looking for.\nAsk for a time\nFind us\nLocation\nWestfield, New Jersey\nPrivate studio in downtown Westfield. The exact address is shared when your appointment is confirmed.\nPhone\n(908) 555-0144\nHours\nTue, Fri: 9am , 7pm\nSaturday: 9am , 6pm\nSunday: 10am , 4pm\nClosed Mondays\nEmail\nhello@luxebeautylounge.com\nWestfield, NJ · Union County\nClients visit from\nWestfield · Cranford · Scotch Plains · Mountainside · Summit · Garwood and beyond\nOpen in Google Maps"
+}
