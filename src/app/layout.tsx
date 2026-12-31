@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { FloatingBookButton } from "@/components/layout/FloatingBookButton";
 import { MotionProvider } from "@/components/layout/MotionProvider";
@@ -8,19 +8,29 @@ import { BASE_PATH, SITE_URL, canonical } from "@/lib/site";
 import { DemoChat } from "@/components/DemoChat";
 import DemoNotice from "./DemoNotice";
 
-const bodoni = Bodoni_Moda({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const bodoni = localFont({
+  src: [
+    { path: "./fonts/bodoni-moda-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/bodoni-moda-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/bodoni-moda-italic.woff2", weight: "600", style: "italic" },
+    { path: "./fonts/bodoni-moda.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/bodoni-moda.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/bodoni-moda.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-cormorant",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const dmSans = localFont({
+  src: [
+    { path: "./fonts/dm-sans.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-sans.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/dm-sans.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-dm-sans",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 const OG_IMAGE = canonical("/images/og.jpg");
