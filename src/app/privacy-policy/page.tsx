@@ -20,11 +20,11 @@ const SECTIONS = [
   },
   {
     title: "Cookies",
-    body: `Our website may use cookies to improve your browsing experience. These are small text files stored on your device. You can disable cookies through your browser settings; however, some features of the site may not function correctly without them.`,
+    body: `This website sets no cookies and runs no ads or visitor tracking.`,
   },
   {
-    title: "Third-Party Services",
-    body: `Our website is hosted on Cloudflare Pages. Any contact forms use client-side validation only and do not transmit data to third-party processors. Our website is hosted on Cloudflare Pages.`,
+    title: "The chat",
+    body: `Questions you type into the chat go to an AI service so it can answer from this website. Please leave out anything private, health details included, and call us about allergies or skin conditions.`,
   },
   {
     title: "Data Security",

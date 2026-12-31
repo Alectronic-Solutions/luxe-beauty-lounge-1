@@ -5,12 +5,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 
 const DEFAULT_MESSAGE =
-  "Your inquiry has been received. We’ll be in touch within one business day to confirm your appointment.";
+  "This is a demo salon, so nothing was sent. On a working site, the front desk would confirm your appointment within one business day.";
 
 export function ThankYouModal({
   open,
   onClose,
-  title = "Thank you!",
+  title = "That is all we need",
   message = DEFAULT_MESSAGE,
 }: {
   open: boolean;
@@ -60,7 +60,7 @@ export function ThankYouModal({
             <div
               ref={panelRef}
               tabIndex={-1}
-              className="pointer-events-auto w-full max-w-md rounded-2xl p-8 sm:p-10 text-center relative outline-none"
+              className="pointer-events-auto w-full max-w-md p-8 sm:p-10 text-left relative outline-none"
               style={{
                 background: "#FBF8FB",
                 boxShadow: "0 32px 80px rgba(28,11,46,0.35)",
@@ -77,26 +77,11 @@ export function ThankYouModal({
                 </svg>
               </button>
 
-              {/* Check icon */}
-              <div
-                className="mx-auto mb-6 w-16 h-16 rounded-full flex items-center justify-center"
-                style={{ background: "rgba(200,149,108,0.12)", border: "1px solid rgba(200,149,108,0.3)" }}
-              >
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden>
-                  <path d="M5 14L11 20L23 8" stroke="#C8956C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-
               <h2 id="modal-title" className="font-display text-plum leading-tight" style={{ fontSize: "clamp(1.75rem, 4vw, 2.25rem)" }}>
                 {title}
               </h2>
 
-              <div className="mx-auto my-4 flex items-center justify-center gap-2" aria-hidden>
-                <div className="h-px w-8 bg-rose-gold/40" />
-                <div className="w-1 h-1 rounded-full bg-rose-gold/50" />
-              </div>
-
-              <p className="font-body text-charcoal leading-relaxed text-[0.95rem]">
+              <p className="font-body text-charcoal mt-4 leading-relaxed text-lg">
                 {message}
               </p>
 

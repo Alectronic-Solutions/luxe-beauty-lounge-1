@@ -225,8 +225,8 @@ export function Footer() {
     <ThankYouModal
       open={modalOpen}
       onClose={() => setModalOpen(false)}
-      title="You're on the list."
-      message="Seasonal updates and first access to new treatments will land in your inbox. Nothing more."
+      title="You would be on the list"
+      message="This is a demo salon, so nothing was sent. On a working site you would get seasonal news and first pick of new treatments."
     />
     </>
   );
