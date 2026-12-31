@@ -2,17 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { assetPath } from "@/lib/assetPath";
+import { SHADES, ShadeFan } from "@/components/ui/ShadeFan";
 
 const VISITS = [
-  { time: "45 minutes", name: "Brow and lash lift", price: "from $75", detail: "Mapped, laminated and tinted. No strips, no glue, nothing to take off tonight.", href: "/services#brow-lash", image: "gallery-6", alt: "Close view of a groomed brow and lifted lashes", focus: "50% 45%" },
-  { time: "90 minutes", name: "Signature facial", price: "from $185", detail: "We look at your skin first, then choose what goes on it. You leave with a plan, not a bag of products.", href: "/services#signature-facial", image: "gallery-1", alt: "A facialist rolling a rose quartz roller along a client's cheek by candlelight", focus: "50% 40%" },
-  { time: "An afternoon", name: "Balayage and color", price: "from $220", detail: "Two to four hours, painted by hand. It grows out softly, so you can skip a season.", href: "/services#balayage-color", image: "gallery-2", alt: "Long hair with hand-painted caramel balayage, seen from behind", focus: "50% 35%" },
-  { time: "A wedding morning", name: "Hair and makeup for the party", price: "from $350", detail: "A trial run weeks before, then we come to you or you come to us. Nobody is late.", href: "/services#bridal-packages", image: "gallery-3", alt: "A bride's low updo pinned with small white flowers", focus: "50% 30%" },
+  { time: "45 minutes", name: "Brow and lash lift", price: "from $75", detail: "Mapped, laminated and tinted. No strips, no glue, nothing to take off tonight.", href: "/services#brow-lash", shades: "brow" },
+  { time: "90 minutes", name: "Signature facial", price: "from $185", detail: "We look at your skin first, then choose what goes on it. You leave with a plan, not a bag of products.", href: "/services#signature-facial", shades: "skin" },
+  { time: "An afternoon", name: "Balayage and color", price: "from $220", detail: "Two to four hours, painted by hand. It grows out softly, so you can skip a season.", href: "/services#balayage-color", shades: "hair" },
+  { time: "A wedding morning", name: "Hair and makeup for the party", price: "from $350", detail: "A trial run weeks before, then we come to you or you come to us. Nobody is late.", href: "/services#bridal-packages", shades: "bridal" },
 ] as const;
 
 export function Hero() {
   const [pick, setPick] = useState(1);
+  const [shade, setShade] = useState(-1);
   const visit = VISITS[pick];
 
   return (
@@ -28,7 +29,7 @@ export function Hero() {
             <div className="mt-3 flex flex-wrap gap-2">
               {VISITS.map((v, i) => (
                 <label key={v.time} className="cursor-pointer">
-                  <input type="radio" name="visit" className="peer sr-only" checked={i === pick} onChange={() => setPick(i)} />
+                  <input type="radio" name="visit" className="peer sr-only" checked={i === pick} onChange={() => { setPick(i); setShade(-1); }} />
                   <span className="block rounded-pill border border-plum px-5 py-2.5 font-medium text-plum transition-colors hover:bg-white peer-checked:bg-plum peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-plum">
                     {v.time}
                   </span>
@@ -48,18 +49,11 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative order-first h-[38svh] min-h-[250px] overflow-hidden bg-plum lg:order-none lg:h-auto">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            key={visit.image}
-            src={assetPath(`/images/gallery/${visit.image}.webp`)}
-            srcSet={`${assetPath(`/images/gallery/${visit.image}-sm.webp`)} 720w, ${assetPath(`/images/gallery/${visit.image}.webp`)} 1600w`}
-            sizes="(min-width: 1024px) 50vw, 200px"
-            alt={visit.alt}
-            fetchPriority="high"
-            className="hero-photo absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: visit.focus }}
-          />
+        <div className="relative h-[26rem] lg:h-auto">
+          <ShadeFan set={visit.shades} picked={shade} onPick={setShade} className="absolute inset-0 [--fit:0.62] sm:[--fit:0.85] lg:[--fit:0.95] xl:[--fit:1.08]" />
+          <p aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-5 text-center text-lg font-medium text-plum">
+            {shade < 0 ? "Pull out a shade" : `${SHADES[visit.shades][shade][0]}. Tell us at your visit.`}
+          </p>
         </div>
       </div>
     </section>

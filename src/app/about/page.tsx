@@ -10,7 +10,7 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <PageHeader title="Six people, one client per room" subtitle="Luxe is not the biggest salon in Westfield. It is the one that never double-books." />
+        <PageHeader shades="skin" title="Six people, one client per room" subtitle="Luxe is not the biggest salon in Westfield. It is the one that never double-books." />
 
         <section aria-labelledby="story-title" className="bg-white">
           <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">

@@ -231,7 +231,6 @@ export function BookingCTA() {
                   className="btn-primary w-full py-4 justify-center text-[0.95rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
                 >
                   Send Inquiry
-                  <span className="ml-2" aria-hidden>→</span>
                 </button>
 
                 <p className="text-center font-body text-[0.95rem] text-ivory ">

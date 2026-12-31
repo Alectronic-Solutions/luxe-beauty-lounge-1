@@ -28,8 +28,9 @@ export default function GalleryPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <PageHeader
-          title="Work that speaks for itself."
-          subtitle="Every image is our own work. Nothing staged, nothing filtered beyond standard colour correction."
+          shades="nails"
+          title="What a visit looks like"
+          subtitle="Skin, hair, brows, nails and wedding mornings. Stock photos stand in for our own work on this demo."
         />
 
         {/* ── Sticky category filter ── */}
@@ -103,10 +104,7 @@ export default function GalleryPage() {
           style={{ background: "#FBF8FB" }}
         >
           <div className="container-luxury max-w-2xl mx-auto">
-            <p className="font-display text-xl italic text-plum">&ldquo;Real work. Real clients. Real results.&rdquo;</p>
-            <p className="font-body text-sm text-charcoal mt-4 leading-relaxed">
-              All work shown is produced in-house by the Luxe Beauty Lounge team.
-            </p>
+            <p className="font-display text-3xl text-plum">See something you want?</p>
             <Link
               href="/booking"
               className="btn-primary mt-8 px-8 py-4 text-[0.95rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"

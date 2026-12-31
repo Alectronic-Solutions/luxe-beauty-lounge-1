@@ -32,7 +32,7 @@ const SECTIONS = [
   },
   {
     title: "Your Rights",
-    body: `You may request access to, correction of, or deletion of any personal information we hold about you by contacting us at hello@luxebeautylounge.com. We will respond to your request within a reasonable timeframe.`,
+    body: `You may request access to, correction of, or deletion of any personal information we hold about you by contacting us at hello@luxebeautylounge.example. We will respond to your request within a reasonable timeframe.`,
   },
   {
     title: "Changes to This Policy",
@@ -40,7 +40,7 @@ const SECTIONS = [
   },
   {
     title: "Contact Us",
-    body: `If you have any questions about this Privacy Policy, please contact us at hello@luxebeautylounge.com or call (908) 555-0144.`,
+    body: `If you have any questions about this Privacy Policy, please contact us at hello@luxebeautylounge.example or call (908) 555-0144.`,
   },
 ];
 
@@ -115,7 +115,7 @@ export default function PrivacyPolicyPage() {
               Back to Home
             </Link>
             <Link href="/terms-of-service" className="font-body text-sm text-charcoal hover:text-charcoal transition-colors duration-300">
-              Terms of Service →
+              Terms of Service
             </Link>
           </motion.div>
         </div>

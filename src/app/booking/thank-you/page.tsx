@@ -57,7 +57,7 @@ export default function ThankYouPage() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="font-body text-sm text-charcoal mt-3"
           >
-            In the meantime, feel free to explore our services or follow us on Instagram.
+            In the meantime, feel free to explore our services.
           </motion.p>
 
           {/* CTAs */}

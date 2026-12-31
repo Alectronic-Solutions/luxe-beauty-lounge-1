@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { CONTACT_INFO, SERVICES, AREA_MAP_EMBED, AREA_MAP_LINK } from "@/lib/constants";
+import { CONTACT_INFO, SERVICES } from "@/lib/constants";
 import { ThankYouModal } from "@/components/ui/ThankYouModal";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -17,47 +17,12 @@ const FIELD =
   "w-full bg-transparent border-0 border-b border-charcoal/20 focus:border-rose-gold outline-none py-2.5 font-body text-[0.9375rem] text-charcoal placeholder:text-charcoal transition-colors duration-300";
 const EYEBROW = "font-body text-[0.95rem] text-rose-gold-deep mb-2";
 
-/* ── Service-area map: shows the town, not a street address ── */
-function AreaMap() {
+/* ── Towns served, in words ── */
+function AreaServed() {
   return (
-    <div
-      className="rounded-[20px] overflow-hidden"
-      style={{ boxShadow: "0 4px 24px rgba(28,11,46,0.12), 0 1px 4px rgba(28,11,46,0.06)" }}
-    >
-      <div className="relative h-60 sm:h-72 lg:h-60 bg-champagne-light">
-        <iframe
-          src={AREA_MAP_EMBED}
-          title={`Map of ${CONTACT_INFO.area}`}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="absolute inset-0 w-full h-full border-0"
-          style={{ filter: "grayscale(0.4) sepia(0.15) saturate(0.85)" }}
-        />
-        <div
-          className="pointer-events-none absolute top-3 left-3 rounded-pill px-3 py-1.5 font-body text-[0.95rem] text-champagne"
-          style={{ background: "rgba(28,11,46,0.82)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)" }}
-        >
-          {CONTACT_INFO.areaShort} &middot; {CONTACT_INFO.region}
-        </div>
-      </div>
-      <div className="bg-ivory px-5 py-4 border-t border-champagne-dark/30">
-        <p className={EYEBROW}>Clients visit from</p>
-        <p className="font-body text-[0.95rem] text-charcoal leading-relaxed">
-          {CONTACT_INFO.areasServed.join(" · ")} and beyond
-        </p>
-        <a
-          href={AREA_MAP_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1.5 py-1 font-body text-[0.95rem] text-rose-gold-deep hover:text-plum transition-colors duration-300"
-        >
-          Open in Google Maps
-          <span className="sr-only"> (opens in a new tab)</span>
-          <svg width="10" height="7" viewBox="0 0 10 7" fill="none" aria-hidden>
-            <path d="M1 3.5H9M6 1L9 3.5L6 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </a>
-      </div>
+    <div className="border-t border-plum/25 pt-5">
+      <p className={EYEBROW}>Clients visit from</p>
+      <p className="font-body text-[0.95rem] leading-relaxed text-charcoal">{CONTACT_INFO.areasServed.join(", ")} and beyond.</p>
     </div>
   );
 }
@@ -146,7 +111,8 @@ export default function BookingPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <PageHeader
-          title="Your visit starts with a conversation."
+          shades="bridal"
+          title="Your visit starts with a conversation"
           subtitle="Send us a message and we'll respond within one business day to confirm availability and discuss what you're looking for."
         />
 
@@ -223,9 +189,6 @@ export default function BookingPage() {
                       className="btn-primary w-full py-4 justify-center text-[0.95rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
                     >
                       Send Inquiry
-                      <svg width="12" height="10" viewBox="0 0 12 10" fill="none" className="inline-block ml-2" aria-hidden>
-                        <path d="M1 5H11M7 1L11 5L7 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
                     </button>
                     <p className="text-center font-body text-[0.95rem] text-charcoal mt-4 ">We respond to all inquiries within one business day.</p>
                   </div>
@@ -266,7 +229,7 @@ export default function BookingPage() {
                 </motion.div>
 
                 <motion.div>
-                  <AreaMap />
+                  <AreaServed />
                 </motion.div>
 
                 {/* Quick response promise */}

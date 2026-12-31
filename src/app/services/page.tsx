@@ -26,7 +26,7 @@ export default function ServicesPage() {
     <>
       <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <PageHeader title="Six services, done properly" subtitle="We offer fewer than most salons, on purpose. Every first visit starts with a free consultation.">
+        <PageHeader shades="hair" title="Six services, done properly" subtitle="We offer fewer than most salons, on purpose. Every first visit starts with a free consultation.">
           <ul className="flex flex-wrap gap-x-7 gap-y-2">
             {SERVICES.map((s) => (
               <li key={s.id}><a href={`#${s.id}`} className="text-link inline-block py-1">{s.name}</a></li>

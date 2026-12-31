@@ -82,7 +82,6 @@ export const TESTIMONIALS = [
     service: "Signature Facial",
     quote:
       "I've been to spas across three continents. Luxe Beauty Lounge is where I actually unwind. The Signature Facial changed my skin and my mornings.",
-    rating: 5,
   },
   {
     id: 2,
@@ -91,7 +90,6 @@ export const TESTIMONIALS = [
     service: "Bridal Package",
     quote:
       "They did my wedding hair and makeup and six of my bridesmaids, all in one morning, flawlessly. The attention to each of us individually was remarkable.",
-    rating: 5,
   },
   {
     id: 3,
@@ -100,7 +98,6 @@ export const TESTIMONIALS = [
     service: "Balayage & Color",
     quote:
       "Finally a colorist who listened. My hair looked better than the Pinterest photo I brought in. That never happens.",
-    rating: 5,
   },
   {
     id: 4,
@@ -109,7 +106,6 @@ export const TESTIMONIALS = [
     service: "Brow & Lash",
     quote:
       "The brow lamination was so precise I thought I'd walked out with microblading. Three weeks later, still perfect. I won't go anywhere else.",
-    rating: 5,
   },
   {
     id: 5,
@@ -118,7 +114,6 @@ export const TESTIMONIALS = [
     service: "Body Treatment",
     quote:
       "I booked the firming wrap on a whim before a vacation. My skin looked airbrushed for two weeks. I've since rescheduled every six weeks.",
-    rating: 5,
   },
   {
     id: 6,
@@ -127,7 +122,6 @@ export const TESTIMONIALS = [
     service: "Nail Artistry",
     quote:
       "Hard gel extensions that actually lasted, and looked architectural, not tacky. The nail artist treated each nail like a canvas. Genuinely stunned.",
-    rating: 5,
   },
 ] as const;
 
@@ -157,11 +151,6 @@ export const TEAM = [
   { name: "Celine Moreau",       role: "Skin Therapist",               specialty: "Chemical Peels & Acne Protocols",  src: "/images/team/team-6.webp" },
 ] as const;
 
-export const SOCIAL_LINKS = [
-  { label: "Instagram", href: "https://www.instagram.com", icon: "instagram" },
-  { label: "Facebook", href: "https://www.facebook.com", icon: "facebook" },
-  { label: "Pinterest", href: "https://www.pinterest.com", icon: "pinterest" },
-] as const;
 
 // The studio's street address is intentionally not published, the site
 // shows the general area only. The exact address goes out with each
@@ -169,7 +158,7 @@ export const SOCIAL_LINKS = [
 export const CONTACT_INFO = {
   phone: "(908) 555-0144",
   phoneHref: "tel:+19085550144",
-  email: "hello@luxebeautylounge.com",
+  email: "hello@luxebeautylounge.example",
   area: "Westfield, New Jersey",
   areaShort: "Westfield, NJ",
   region: "Union County",
@@ -185,5 +174,3 @@ export const CONTACT_INFO = {
 } as const;
 
 /** Google Maps embed centered on the town (not a street address). */
-export const AREA_MAP_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent("Westfield, NJ 07090")}&z=13&output=embed`;
-export const AREA_MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Westfield, NJ")}`;

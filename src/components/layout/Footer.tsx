@@ -2,39 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { NAV_LINKS, SERVICES, CONTACT_INFO, SOCIAL_LINKS } from "@/lib/constants";
+import { NAV_LINKS, SERVICES, CONTACT_INFO } from "@/lib/constants";
 import { ThankYouModal } from "@/components/ui/ThankYouModal";
 
 /* Social SVG icons */
-function InstagramIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <rect x="2" y="2" width="20" height="20" rx="5" />
-      <circle cx="12" cy="12" r="4.5" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-function FacebookIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-    </svg>
-  );
-}
-function PinterestIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.77 1.26-5.33 1.26-5.33s-.32-.64-.32-1.59c0-1.49.87-2.6 1.94-2.6.92 0 1.36.69 1.36 1.51 0 .92-.59 2.3-.89 3.58-.25 1.07.53 1.94 1.58 1.94 1.9 0 3.17-2.44 3.17-5.33 0-2.19-1.47-3.83-4.14-3.83-3.02 0-4.91 2.26-4.91 4.78 0 .87.26 1.48.66 1.95.18.22.21.3.14.55-.07.27-.23.92-.3 1.18-.1.36-.4.49-.73.36C5.9 14.81 5 13.29 5 11.48 5 8.37 7.58 5 12.36 5c3.9 0 6.47 2.84 6.47 5.88 0 4.04-2.24 7.07-5.51 7.07-1.1 0-2.14-.59-2.5-1.25l-.68 2.63c-.25.95-.91 2.14-1.35 2.86.02.01.04.02.06.02.96.29 1.97.45 3.02.45 5.52 0 10-4.48 10-10S17.52 2 12 2z" />
-    </svg>
-  );
-}
-
-const ICON_MAP: Record<string, React.FC> = {
-  instagram: InstagramIcon,
-  facebook: FacebookIcon,
-  pinterest: PinterestIcon,
-};
 
 export function Footer() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -116,26 +87,6 @@ export function Footer() {
             <p className="font-body text-[0.95rem] text-ivory leading-[1.75] max-w-[220px] mx-auto md:mx-0">
               An elevated beauty experience crafted for those who expect the exceptional.
             </p>
-
-            {/* Social icons */}
-            <div className="flex items-center justify-center md:justify-start gap-3 mt-7">
-              {SOCIAL_LINKS.map(({ label, href, icon }) => {
-                const Icon = ICON_MAP[icon];
-                return (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Follow on ${label}`}
-                    className="flex items-center justify-center w-12 h-12 rounded-full text-ivory hover:text-rose-gold border border-ivory/10 hover:border-rose-gold/30 transition-all duration-300 hover:scale-105"
-                    style={{ transition: "color 300ms,border-color 300ms,transform 200ms" }}
-                  >
-                    {Icon && <Icon />}
-                  </a>
-                );
-              })}
-            </div>
 
           </div>
 
@@ -264,7 +215,7 @@ export function Footer() {
           </div>
 
           <p className="text-ivory">
-            Portfolio demo by{" "}
+            Demo site by{" "}
             <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="text-ivory hover:text-champagne transition-colors duration-300">
               Alectronic Solutions
             </a>
