@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { OpeningVideo } from "@/components/ui/OpeningVideo";
 import { VisitPhoto } from "@/components/ui/VisitPhoto";
 
 const VISITS = [
@@ -16,12 +17,28 @@ export function Hero() {
   const visit = VISITS[pick];
 
   return (
-    <section aria-labelledby="hero-title" className="bg-blush" style={{ paddingTop: "var(--nav-h)" }}>
+    <>
+    <section aria-labelledby="hero-title" className="opening">
+      <OpeningVideo />
+      <div className="opening-words">
+        <h1 id="hero-title" className="font-display text-[clamp(3.1rem,6vw,6.5rem)] leading-[0.94] text-plum">
+          The pink room in Larkmoor
+        </h1>
+        <p className="mt-5 max-w-md text-lg leading-relaxed text-plum lg:mt-7 lg:text-xl lg:leading-relaxed">
+          Facials, color, brows and wedding mornings, by people who ask what you want before they start.
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <Link href="/booking" className="btn-primary">Book a visit</Link>
+          <a href="#how-long" className="font-medium text-plum underline decoration-rose-gold decoration-2 underline-offset-[6px] hover:decoration-plum">Help me choose</a>
+        </div>
+      </div>
+    </section>
+    <section id="how-long" aria-labelledby="how-long-title" className="follow bg-blush" style={{ paddingTop: "var(--nav-h)" }}>
       <div className="grid lg:min-h-[calc(100svh-var(--nav-h))] lg:grid-cols-[1.08fr_1fr]">
         <div className="flex flex-col justify-center px-6 py-9 sm:px-10 lg:py-14 lg:pl-[max(4.5rem,calc((100vw-1280px)/2+4.5rem))] lg:pr-16">
-          <h1 id="hero-title" className="font-display text-[clamp(2.9rem,5.4vw,5.75rem)] leading-[0.98] text-plum">
+          <h2 id="how-long-title" className="font-display text-[clamp(2.7rem,5vw,5.25rem)] leading-[0.98] text-plum">
             How long have you got?
-          </h1>
+          </h2>
 
           <fieldset className="mt-7 lg:mt-10">
             <legend className="text-lg text-plum">Pick a length of time.</legend>
@@ -53,5 +70,6 @@ export function Hero() {
         </div>
       </div>
     </section>
+    </>
   );
 }

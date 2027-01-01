@@ -145,3 +145,7 @@ Forms POST to `https://formsubmit.co/{email}`. No backend needed. Configure:
 - All images should be in `public/images/` and use `next/image`
 - Placeholder images: use a consistent placeholder service or local SVG placeholders
 - No `<Image>` `unoptimized` prop — configure `remotePatterns` in `next.config.ts` if using external image URLs
+
+## The opening video
+
+`src/components/ui/OpeningVideo.tsx` plays `public/video/opening.mp4` (and `opening-p.mp4`, an upright cut for phones) behind the home page heading. The first frame is a plain picture (`opening.avif`), so the page is complete without the video. It loads after the page, pauses off screen, has a pause button, and never loads with reduced motion or data saver. Layout is in `opening.css` beside it. The scroll scene sits right below in a `.follow` wrapper that fades it in.
