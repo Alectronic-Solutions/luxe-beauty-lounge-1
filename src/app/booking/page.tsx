@@ -105,7 +105,7 @@ export default function BookingPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <PageHeader
-          shades="bridal"
+          photo="bridal"
           title="Your visit starts with a conversation"
           subtitle="Send us a message and we'll respond within one business day to confirm availability and discuss what you're looking for."
         />

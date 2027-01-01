@@ -11,7 +11,6 @@ import { useFocusTrap } from "@/lib/useFocusTrap";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [headerHeight, setHeaderHeight] = useState(72);
   // trailingSlash: true means the path can arrive as "/services/" or "/services"
   const pathname = usePathname().replace(/\/+$/, "") || "/";
   const headerRef = useRef<HTMLElement>(null);
@@ -40,7 +39,6 @@ export function Navbar() {
     if (!el) return;
     const update = () => {
       const h = el.getBoundingClientRect().height;
-      setHeaderHeight(h);
       document.documentElement.style.setProperty("--nav-h", `${h}px`);
     };
     update();
@@ -51,9 +49,10 @@ export function Navbar() {
 
   return (
     <>
+      <div className="sticky top-0 z-50 h-0">
       <header
         ref={headerRef}
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ease-in-out bg-plum`}
+        className={`absolute inset-x-0 top-0 transition-colors duration-500 ease-in-out bg-plum`}
       >
         <nav
           className="container-luxury h-[72px] flex items-center justify-between"
@@ -131,7 +130,11 @@ export function Navbar() {
 
           {/* ── Mobile hamburger ── */}
           <button
-            onClick={() => setMenuOpen((v) => !v)}
+            onClick={(e) => {
+              // The bars above the header may still be showing, so the menu starts at the header's real bottom edge.
+              document.documentElement.style.setProperty('--menu-top', `${e.currentTarget.closest('header')?.getBoundingClientRect().bottom ?? 0}px`);
+              setMenuOpen((v) => !v);
+            }}
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -163,6 +166,7 @@ export function Navbar() {
           </button>
         </nav>
       </header>
+      </div>
 
       {/* ── Mobile fullscreen menu ── */}
       <AnimatePresence>
@@ -176,7 +180,7 @@ export function Navbar() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-x-0 bottom-0 z-[45] flex flex-col bg-plum lg:hidden overflow-y-auto overscroll-contain"
-            style={{ top: headerHeight }}
+            style={{ top: "var(--menu-top)" }}
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"

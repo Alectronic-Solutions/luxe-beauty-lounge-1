@@ -208,9 +208,9 @@ export function Footer() {
           </p>
 
           <div className="flex items-center gap-5 text-ivory">
-            <Link href="/privacy-policy" className="py-2 hover:text-ivory transition-colors duration-300">Privacy Policy</Link>
+            <Link href="/privacy-policy" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Privacy Policy</Link>
             <span aria-hidden>·</span>
-            <Link href="/terms-of-service" className="py-2 hover:text-ivory transition-colors duration-300">Terms of Service</Link>
+            <Link href="/terms-of-service" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Terms of Service</Link>
           </div>
 
           <p className="text-ivory">
@@ -218,6 +218,14 @@ export function Footer() {
             <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="text-ivory hover:text-champagne transition-colors duration-300">
               Alectronic Solutions
             </a>
+            . Treatment photos:{" "}
+            {[["Shiny Diamond", "shiny-diamond"], ["Gustavo Fring", "gustavo-fring"], ["Ionela Mat", "ionela-mat-268382825"], ["Masood Aslami", "masoodaslami"], ["Gabriel Puyén", "gabrielpuyen"], ["Fall Fall", "fall-fall-516408511"]].map(([name, user], i) => (
+              <span key={user}>
+                {i > 0 && ", "}
+                <a href={`https://www.pexels.com/@${user}/`} target="_blank" rel="noopener noreferrer" className="text-ivory hover:text-champagne transition-colors duration-300">{name}</a>
+              </span>
+            ))}
+            , Pexels
           </p>
         </div>
       </div>

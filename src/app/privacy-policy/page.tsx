@@ -97,7 +97,7 @@ export default function PrivacyPolicyPage() {
                   <span className="font-display text-rose-gold-deep leading-none mt-1" style={{ fontSize: "1.1rem" }}>{String(i + 1).padStart(2, "0")}</span>
                   <h2 className="font-display text-plum" style={{ fontSize: "clamp(1.15rem, 1.8vw, 1.4rem)" }}>{s.title}</h2>
                 </div>
-                <p className="font-body text-charcoal leading-[1.85] pl-10">{s.body}</p>
+                <p className="font-body text-charcoal leading-[1.85] pl-10 [overflow-wrap:anywhere]">{s.body}</p>
               </motion.div>
             ))}
           </div>

@@ -28,7 +28,7 @@ export default function GalleryPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <PageHeader
-          shades="nails"
+          photo="nails"
           title="What a visit looks like"
           subtitle="Skin, hair, brows, nails and wedding mornings. Stock photos stand in for our own work on this demo."
         />

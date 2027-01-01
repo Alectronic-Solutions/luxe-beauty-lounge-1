@@ -7,6 +7,7 @@ import { assetPath } from "@/lib/assetPath";
 import { BASE_PATH, SITE_URL, canonical } from "@/lib/site";
 import { DemoChat } from "@/components/DemoChat";
 import DemoNotice from "./DemoNotice";
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/layout/SampleBar';
 
 const bodoni = localFont({
   src: [
@@ -96,8 +97,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bodoni.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${bodoni.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
         <link rel="icon" href={assetPath("/favicon.ico")} sizes="16x16 32x32 48x48" type="image/x-icon" />
         <link rel="shortcut icon" href={assetPath("/favicon.ico")} />
         <link rel="apple-touch-icon" href={assetPath("/favicon.png")} />
@@ -106,6 +108,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+        <SampleBar />
         <MotionProvider>
           {children}
           <DemoNotice />

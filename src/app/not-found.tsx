@@ -8,7 +8,7 @@ export default function NotFound() {
     <>
       <Navbar />
       <main id="main-content">
-        <PageHeader shades="nails" title="Not a shade we carry" subtitle="That page has moved or never existed.">
+        <PageHeader photo="nails" title="That one isn’t on the menu" subtitle="That page has moved or never existed.">
           <p className="flex flex-wrap gap-x-8 gap-y-3 text-lg">
             <Link href="/" className="underline decoration-rose-gold underline-offset-4">Home page</Link>
             <Link href="/services" className="underline decoration-rose-gold underline-offset-4">All six services</Link>
