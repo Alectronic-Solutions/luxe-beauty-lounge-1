@@ -84,7 +84,7 @@ export function Footer() {
             </Link>
 
             <p className="font-body text-[0.95rem] text-ivory leading-[1.75] max-w-[220px] mx-auto md:mx-0">
-              Skin, hair, brows, nails and bridal in Westfield. One client per room.
+              Skin, hair, brows, nails and bridal in Larkmoor. One client per room.
             </p>
 
           </div>
@@ -206,9 +206,7 @@ export function Footer() {
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 text-ivory">
             <Link href="/privacy-policy" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Privacy Policy</Link>
-            <span aria-hidden>·</span>
             <Link href="/terms-of-service" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Terms of Service</Link>
-            <span aria-hidden>·</span>
             <Link href="/accessibility" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Accessibility</Link>
           </div>
 

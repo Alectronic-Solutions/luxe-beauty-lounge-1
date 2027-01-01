@@ -78,7 +78,7 @@ export const TESTIMONIALS = [
   {
     id: 1,
     name: "Margot L.",
-    location: "Westfield, NJ",
+    location: "Larkmoor, CA",
     service: "Signature Facial",
     quote:
       "I've been to spas across three continents. Luxe Beauty Lounge is where I actually unwind. The Signature Facial changed my skin and my mornings.",
@@ -86,7 +86,7 @@ export const TESTIMONIALS = [
   {
     id: 2,
     name: "Priya S.",
-    location: "Summit, NJ",
+    location: "Summerlea, CA",
     service: "Bridal Package",
     quote:
       "They did my wedding hair and makeup and six of my bridesmaids, all in one morning, flawlessly. The attention to each of us individually was remarkable.",
@@ -94,7 +94,7 @@ export const TESTIMONIALS = [
   {
     id: 3,
     name: "Christine M.",
-    location: "Scotch Plains, NJ",
+    location: "Fenwick, CA",
     service: "Balayage & Color",
     quote:
       "Finally a colorist who listened. My hair looked better than the Pinterest photo I brought in. That never happens.",
@@ -102,7 +102,7 @@ export const TESTIMONIALS = [
   {
     id: 4,
     name: "Adaeze O.",
-    location: "Maplewood, NJ",
+    location: "Maple Row, CA",
     service: "Brow & Lash",
     quote:
       "The brow lamination was so precise I thought I'd walked out with microblading. Three weeks later, still perfect. I won't go anywhere else.",
@@ -110,7 +110,7 @@ export const TESTIMONIALS = [
   {
     id: 5,
     name: "Rachel T.",
-    location: "Short Hills, NJ",
+    location: "Highfield, CA",
     service: "Body Treatment",
     quote:
       "I booked the firming wrap on a whim before a vacation. My skin looked airbrushed for two weeks. I've since rescheduled every six weeks.",
@@ -118,7 +118,7 @@ export const TESTIMONIALS = [
   {
     id: 6,
     name: "Danielle K.",
-    location: "Cranford, NJ",
+    location: "Cresswell, CA",
     service: "Nail Artistry",
     quote:
       "Hard gel extensions that actually lasted, and looked architectural, not tacky. The nail artist treated each nail like a canvas. Genuinely stunned.",
@@ -155,16 +155,15 @@ export const TEAM = [
 // shows the general area only. The exact address goes out with each
 // appointment confirmation.
 export const CONTACT_INFO = {
-  phone: "(908) 555-0144",
-  phoneHref: "tel:+19085550144",
+  phone: "(209) 555-0144",
+  phoneHref: "tel:+12095550144",
   email: "hello@luxebeautylounge.example",
-  area: "Westfield, New Jersey",
-  areaShort: "Westfield, NJ",
-  region: "Union County",
-  addressNote: "Private studio in downtown Westfield. The exact address is shared when your appointment is confirmed.",
+  area: "Larkmoor, California",
+  areaShort: "Larkmoor, CA",
+  region: "Marlow County",
+  addressNote: "Private studio in downtown Larkmoor. The exact address is shared when your appointment is confirmed.",
   // Approximate town center, used for the area map and structured data.
-  geo: { lat: 40.6589, lng: -74.3474 },
-  areasServed: ["Westfield", "Cranford", "Scotch Plains", "Mountainside", "Summit", "Garwood"],
+  areasServed: ["Larkmoor", "Cresswell", "Fenwick", "Stonebrook", "Summerlea", "Garland Park"],
   hours: {
     weekday: "Tue–Fri: 9am – 7pm",
     saturday: "Saturday: 9am – 6pm",

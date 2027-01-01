@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./reveal.css";
+import "./lines.css";
 import { FloatingBookButton } from "@/components/layout/FloatingBookButton";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { assetPath } from "@/lib/assetPath";
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
     template: "%s | Luxe Beauty Lounge",
   },
   description:
-    "A private day spa and salon in Westfield, New Jersey. Facials, hair color, brows, nails, body treatments and bridal, one client per room.",
+    "A private day spa and salon in Larkmoor, California. Facials, hair color, brows, nails, body treatments and bridal, one client per room.",
   keywords: [
     "luxury salon",
     "day spa",
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     "bridal beauty",
     "signature facial",
     "beauty lounge",
-    "Westfield NJ salon",
+    "Larkmoor CA salon",
   ],
   alternates: {
     canonical: canonical("/"),
@@ -73,7 +74,7 @@ export const metadata: Metadata = {
     url: canonical("/"),
     title: "Luxe Beauty Lounge | Luxury Day Spa & Salon",
     description:
-      "A private day spa and salon in Westfield, New Jersey. One client per room.",
+      "A private day spa and salon in Larkmoor, California. One client per room.",
     images: [
       {
         url: OG_IMAGE,
@@ -87,7 +88,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Luxe Beauty Lounge | Luxury Day Spa & Salon",
     description:
-      "A private day spa and salon in Westfield, New Jersey. One client per room.",
+      "A private day spa and salon in Larkmoor, California. One client per room.",
     images: [OG_IMAGE],
   },
 };

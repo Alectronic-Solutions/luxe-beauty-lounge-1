@@ -11,7 +11,7 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <PageHeader photo="serum" title="Five people, one client per room" subtitle="Luxe is not the biggest salon in Westfield. It is the one that never double-books." />
+        <PageHeader photo="serum" title="Five people, one client per room" subtitle="Luxe is not the biggest salon in Larkmoor. It is the one that never double-books." />
 
         <section aria-labelledby="story-title" className="bg-white">
           <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
@@ -24,8 +24,8 @@ export default function AboutPage() {
             <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-20">
               <h2 id="story-title" className="font-display text-[clamp(2rem,3.6vw,3.25rem)] text-plum">How it started</h2>
               <div className="mt-6 max-w-[36rem] space-y-5 text-lg leading-relaxed">
-                <p>Isabelle Laurent worked as a facialist in New York and at a resort in the Hudson Valley. The part she remembered was never the product. It was whether the person doing the work was paying attention.</p>
-                <p>She moved back to New Jersey to be near family and opened Luxe in 2013, in a converted Victorian just off downtown. The rule on day one was one client per room, and it has not changed.</p>
+                <p>Isabelle Laurent worked as a facialist in San Francisco and at a resort in Napa. The part she remembered was never the product. It was whether the person doing the work was paying attention.</p>
+                <p>She moved back to Larkmoor to be near family and opened Luxe in 2013, in a converted Victorian just off downtown. The rule on day one was one client per room, and it has not changed.</p>
                 <p>There are five people here now, counting her. Isabelle still does most of the facials.</p>
               </div>
             </div>

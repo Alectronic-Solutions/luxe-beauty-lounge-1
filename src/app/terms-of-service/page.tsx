@@ -40,7 +40,7 @@ const SECTIONS = [
   },
   {
     title: "Governing Law",
-    body: `These Terms of Service shall be governed by and construed in accordance with the laws of the State of New Jersey, without regard to its conflict of law provisions.`,
+    body: `These Terms of Service shall be governed by and construed in accordance with the laws of the State of California, without regard to its conflict of law provisions.`,
   },
   {
     title: "Changes to These Terms",
@@ -48,7 +48,7 @@ const SECTIONS = [
   },
   {
     title: "Contact Us",
-    body: `If you have any questions about these Terms of Service, please contact us at hello@luxebeautylounge.example or call (908) 555-0144.`,
+    body: `If you have any questions about these Terms of Service, please contact us at hello@luxebeautylounge.example or call (209) 555-0144.`,
   },
 ];
 

@@ -40,7 +40,7 @@ const SECTIONS = [
   },
   {
     title: "Contact Us",
-    body: `If you have any questions about this Privacy Policy, please contact us at hello@luxebeautylounge.example or call (908) 555-0144.`,
+    body: `If you have any questions about this Privacy Policy, please contact us at hello@luxebeautylounge.example or call (209) 555-0144.`,
   },
 ];
 
