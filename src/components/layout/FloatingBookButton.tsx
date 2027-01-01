@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
+import { CONTACT_INFO } from "@/lib/constants";
 
 export function FloatingBookButton() {
   const pathname = usePathname();
@@ -19,7 +19,7 @@ export function FloatingBookButton() {
   }, []);
 
   // Get out of the way when a booking form or the footer is on screen, so the
-  // pill never sits on top of form fields, links, or the submit button.
+  // bar never sits on top of form fields, links, or the submit button.
   useEffect(() => {
     const targets = document.querySelectorAll("[data-hide-float], footer");
     if (!targets.length) return;
@@ -38,35 +38,19 @@ export function FloatingBookButton() {
   const isBookingPage = pathname.startsWith("/booking");
   const show = visible && !covered && !isBookingPage;
 
+  // The right end is left open for the round chat button, which sits in the same bar.
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          initial={{ opacity: 0, y: 16, scale: 0.92 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 12, scale: 0.94 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-0 inset-x-0 flex justify-center z-40 lg:hidden pointer-events-none"
-          style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom, 1.5rem))" }}
-        >
-          <motion.div
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            className="pointer-events-auto"
-          >
-            <Link
-              href="/booking"
-              className="btn-primary px-8 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
-              style={{ fontSize: "0.82rem", letterSpacing: "0.1em" }}
-            >
-              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden>
-                <path d="M6.5 1L7.47 4.53H11.09L8.31 6.47L9.28 10L6.5 8.06L3.72 10L4.69 6.47L1.91 4.53H5.53L6.5 1Z" fill="currentColor" fillOpacity="0.9" />
-              </svg>
-              Book Now
-            </Link>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      {...(show ? {} : ({ inert: "" } as object))}
+      className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_1.4fr] gap-2 bg-plum pl-3 pr-[5.25rem] pt-3 transition-transform duration-300 ease-out motion-reduce:transition-none lg:hidden ${show ? "" : "translate-y-full"}`}
+      style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+    >
+      <a href={CONTACT_INFO.phoneHref} className="flex min-h-12 items-center justify-center rounded-full border border-ivory/60 text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne">
+        Call
+      </a>
+      <Link href="/booking" className="flex min-h-12 items-center justify-center rounded-full bg-rose-gold font-medium text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne">
+        Book Now
+      </Link>
+    </div>
   );
 }

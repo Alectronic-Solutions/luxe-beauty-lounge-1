@@ -6,6 +6,8 @@ import Link from "next/link";
 import { GALLERY_ITEMS } from "@/lib/constants";
 import { GalleryTile, GalleryLightbox } from "@/components/ui/Gallery";
 
+import css from "./alive.module.css";
+
 const EASE: [number, number, number, number] = [0.25, 0, 0, 1];
 
 // Curated for the home page: one of each discipline, ordered so the two
@@ -49,15 +51,14 @@ export function GalleryPreview() {
         </div>
 
         {/* Masonry: CSS columns, 2 on phones, 3 from lg */}
-        <div className="columns-2 lg:columns-3 gap-3 md:gap-4">
+        <div className={`${css.columns} columns-2 gap-3 py-6 md:gap-4 lg:columns-3 lg:py-16`}>
           {PREVIEW.map((item, i) => (
-            <motion.div
+            <div
               key={item.id}
-              transition={{ duration: 0.55, delay: (i % 3) * 0.08, ease: EASE }}
               className="gallery-item mb-3 md:mb-4"
             >
               <GalleryTile item={item} onOpen={() => setOpenIndex(i)} />
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

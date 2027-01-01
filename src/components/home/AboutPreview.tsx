@@ -1,12 +1,17 @@
 import Link from "next/link";
 import { assetPath } from "@/lib/assetPath";
+import css from "./alive.module.css";
 
 export function AboutPreview() {
   return (
     <section aria-labelledby="founder-title" className="bg-plum text-white">
       <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[1fr_1.15fr]">
+        <div className={css.portrait}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={assetPath("/images/about-founder.webp")} srcSet={`${assetPath("/images/about-founder-sm.webp")} 720w, ${assetPath("/images/about-founder.webp")} 1920w`} sizes="(min-width: 1024px) 45vw, 100vw" alt="Isabelle Laurent in the studio" loading="lazy" decoding="async" width={1920} height={2560} className="h-[60svh] w-full object-cover object-top lg:h-full lg:max-h-[46rem]" />
+          <span aria-hidden className={`${css.silk} ${css.left}`} />
+          <span aria-hidden className={`${css.silk} ${css.right}`} />
+        </div>
         <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-20">
           <h2 id="founder-title" className="font-display text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.08]">
             “Offer fewer things than you could, and do each one properly.”

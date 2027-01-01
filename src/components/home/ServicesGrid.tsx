@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SERVICES } from "@/lib/constants";
 import { assetPath } from "@/lib/assetPath";
+import css from "./alive.module.css";
 
 const PHOTO: Record<string, string> = {
   "signature-facial": "gallery-1",
@@ -24,7 +25,7 @@ export function ServicesGrid() {
             <li key={s.id} className="border-b border-plum/25">
               <Link href={`/services#${s.id}`} className="group grid grid-cols-[5.5rem_1fr] items-center gap-x-5 py-5 sm:grid-cols-[8rem_1fr_auto] sm:gap-x-8 lg:grid-cols-[10rem_1fr_1.2fr_auto]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={assetPath(`/images/gallery/${PHOTO[s.id]}-sm.webp`)} alt="" loading="lazy" decoding="async" width={320} height={240} className="aspect-square w-full rounded-lg object-cover sm:aspect-[4/3]" />
+                <img src={assetPath(`/images/gallery/${PHOTO[s.id]}-sm.webp`)} alt="" loading="lazy" decoding="async" width={320} height={240} className={`${css.compact} aspect-square w-full rounded-lg object-cover sm:aspect-[4/3]`} />
                 <span>
                   <span className="block font-display text-2xl leading-tight text-plum underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-rose-gold sm:text-3xl">{s.name}</span>
                   <span className="mt-1 block text-charcoal sm:hidden">{s.duration}, from {s.priceFrom}</span>
