@@ -17,11 +17,11 @@ export default function AboutPage() {
           <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
             <div className={css.portrait}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={assetPath("/images/about-founder.webp")} srcSet={`${assetPath("/images/about-founder-sm.webp")} 720w, ${assetPath("/images/about-founder.webp")} 1920w`} sizes="(min-width: 1024px) 50vw, 100vw" alt="Isabelle Laurent in the studio" width={1920} height={2560} className="h-[60svh] w-full object-cover object-top lg:h-full lg:max-h-[52rem]" />
+            <img src={assetPath("/images/about-founder.webp")} srcSet={`${assetPath("/images/about-founder-sm.webp")} 720w, ${assetPath("/images/about-founder.webp")} 1440w`} sizes="(min-width: 1024px) 50vw, 100vw" alt="Isabelle Laurent, in a dark blouse, smiles down at a client in a salon cape" width={1440} height={1920} className="h-[60svh] w-full object-cover object-[50%_35%] lg:h-full lg:max-h-[52rem]" />
               <span aria-hidden className={`${css.silk} ${css.left}`} />
               <span aria-hidden className={`${css.silk} ${css.right}`} />
             </div>
-            <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-20">
+            <div className="flex flex-col justify-center px-[clamp(1.5rem,6vw,4.5rem)] py-14 lg:px-20">
               <h2 id="story-title" className="font-display text-[clamp(2rem,3.6vw,3.25rem)] text-plum">How it started</h2>
               <div className="mt-6 max-w-[36rem] space-y-5 text-lg leading-relaxed">
                 <p>Isabelle Laurent worked as a facialist in San Francisco and at a resort in Napa. The part she remembered was never the product. It was whether the person doing the work was paying attention.</p>

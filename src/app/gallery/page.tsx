@@ -105,7 +105,7 @@ export default function GalleryPage() {
               href="/booking"
               className="btn-primary mt-8 px-8 py-4 text-[0.95rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
             >
-              Book Your Session
+              Book a visit
             </Link>
           </div>
         </motion.section>

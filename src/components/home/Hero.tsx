@@ -35,7 +35,7 @@ export function Hero() {
     </section>
     <section id="how-long" aria-labelledby="how-long-title" className="follow bg-blush" style={{ paddingTop: "var(--nav-h)" }}>
       <div className="grid lg:min-h-[calc(100svh-var(--nav-h))] lg:grid-cols-[1.08fr_1fr]">
-        <div className="flex flex-col justify-center px-6 py-9 sm:px-10 lg:py-14 lg:pl-[max(4.5rem,calc((100vw-1280px)/2+4.5rem))] lg:pr-16">
+        <div className="flex flex-col justify-center px-[clamp(1.5rem,6vw,4.5rem)] py-9 lg:py-14 lg:pl-[max(4.5rem,calc((100vw-1280px)/2+4.5rem))] lg:pr-16">
           <h2 id="how-long-title" className="font-display text-[clamp(2.7rem,5vw,5.25rem)] leading-[0.98] text-plum">
             How long have you got?
           </h2>

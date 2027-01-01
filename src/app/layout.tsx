@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./reveal.css";
 import "./lines.css";
+import "./scroll.css";
 import { FloatingBookButton } from "@/components/layout/FloatingBookButton";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { assetPath } from "@/lib/assetPath";

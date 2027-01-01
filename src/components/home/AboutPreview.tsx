@@ -8,11 +8,11 @@ export function AboutPreview() {
       <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[1fr_1.15fr]">
         <div className={css.portrait}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={assetPath("/images/about-founder.webp")} srcSet={`${assetPath("/images/about-founder-sm.webp")} 720w, ${assetPath("/images/about-founder.webp")} 1920w`} sizes="(min-width: 1024px) 45vw, 100vw" alt="Isabelle Laurent in the studio" loading="lazy" decoding="async" width={1920} height={2560} className="h-[60svh] w-full object-cover object-top lg:h-full lg:max-h-[46rem]" />
+        <img src={assetPath("/images/about-founder.webp")} srcSet={`${assetPath("/images/about-founder-sm.webp")} 720w, ${assetPath("/images/about-founder.webp")} 1440w`} sizes="(min-width: 1024px) 45vw, 100vw" alt="Isabelle Laurent, in a dark blouse, smiles down at a client in a salon cape" loading="lazy" decoding="async" width={1440} height={1920} className="h-[60svh] w-full object-cover object-[50%_35%] lg:h-full lg:max-h-[46rem]" />
           <span aria-hidden className={`${css.silk} ${css.left}`} />
           <span aria-hidden className={`${css.silk} ${css.right}`} />
         </div>
-        <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-20">
+        <div className="flex flex-col justify-center px-[clamp(1.5rem,6vw,4.5rem)] py-14 lg:px-20">
           <h2 id="founder-title" className="font-display text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.08]">
             “Offer fewer things than you could, and do each one properly.”
           </h2>

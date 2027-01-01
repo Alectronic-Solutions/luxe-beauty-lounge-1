@@ -2,11 +2,9 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { NAV_LINKS, CONTACT_INFO } from "@/lib/constants";
-import { assetPath } from "@/lib/assetPath";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 
 export function Navbar() {
@@ -64,22 +62,12 @@ export function Navbar() {
             className="group flex items-center gap-3 rounded-md"
             
           >
-            <Image
-              src={assetPath("/images/logo.webp")}
-              alt=""
-              width={52}
-              height={52}
-              unoptimized
-              className="h-12 w-auto drop-shadow-md"
-            />
-            <div className="flex flex-col leading-none">
-              <span className="font-display text-[1.25rem] text-ivory group-hover:text-champagne transition-colors duration-300">
-                Luxe Beauty
-              </span>
-              <span className="font-body text-[0.95rem] text-rose-gold-light mt-0.5">
-                Lounge
-              </span>
-            </div>
+            <span className="flex items-baseline">
+              <span className="font-display text-[1.6rem] leading-none text-ivory group-hover:text-champagne transition-colors duration-300">Luxe</span>
+              <span className="mx-2 self-stretch w-px bg-rose-gold/60 translate-y-[3px]" aria-hidden />
+              <span className="font-display text-[1.6rem] leading-none italic text-rose-gold-light">Beauty</span>
+              <span className="sr-only"> Lounge, home</span>
+            </span>
           </Link>
 
           {/* ── Desktop links ── */}
@@ -124,7 +112,7 @@ export function Navbar() {
               href="/booking"
               className="btn-primary whitespace-nowrap px-6 py-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
             >
-              Book Now
+              Book a visit
             </Link>
           </div>
 
@@ -240,14 +228,6 @@ export function Navbar() {
               >
                 {CONTACT_INFO.phone}
               </a>
-              <Image
-                src={assetPath("/images/logo.webp")}
-                alt=""
-                width={36}
-                height={36}
-                unoptimized
-                className="h-9 w-auto opacity-30"
-              />
             </motion.div>
           </motion.div>
         )}

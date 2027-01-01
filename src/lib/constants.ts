@@ -11,7 +11,7 @@ export const SERVICES = [
     name: "Signature Facial",
     tagline: "The definitive skin ritual",
     description:
-      "A bespoke 90-minute treatment addressing your skin's exact needs. We assess, then address: clinical actives and high-touch technique, precisely calibrated.",
+      "Ninety minutes that start with a close look at your skin. What goes on it depends on what we see.",
     duration: "90 min",
     priceFrom: "$185",
     featured: true,
@@ -22,8 +22,8 @@ export const SERVICES = [
     name: "Balayage & Color",
     tagline: "Lived-in luminosity",
     description:
-      "Hand-painted dimension that moves the way your hair does. From sun-kissed to richly saturated, no two results alike.",
-    duration: "2–4 hrs",
+      "Color painted on by hand, so it grows out softly and you can go longer between visits.",
+    duration: "2 to 4 hrs",
     priceFrom: "$220",
     featured: false,
     category: "Hair",
@@ -33,7 +33,7 @@ export const SERVICES = [
     name: "Bridal Packages",
     tagline: "Your most important day, perfected",
     description:
-      "Full-service bridal suites for the bride and her party. Trial runs, morning-of prep, and on-site options available.",
+      "Hair and makeup for the bride and whoever is standing up with her. Includes a trial, and we can come to you.",
     duration: "Custom",
     priceFrom: "$350",
     featured: false,
@@ -44,8 +44,8 @@ export const SERVICES = [
     name: "Brow & Lash Artistry",
     tagline: "Frame everything",
     description:
-      "Precision brow mapping, tinting, and lamination. Lash lifts and tints that open the eye without a single strip.",
-    duration: "45–75 min",
+      "Brows mapped, tinted and laminated. Lash lifts and tints instead of false lashes.",
+    duration: "45 to 75 min",
     priceFrom: "$75",
     featured: false,
     category: "Detail",
@@ -55,8 +55,8 @@ export const SERVICES = [
     name: "Body Treatments",
     tagline: "Head to toe, reconsidered",
     description:
-      "Exfoliating wraps, firming treatments, and targeted massage protocols. Skin that looks as good as it feels.",
-    duration: "60–90 min",
+      "Wraps, scrubs and hot stone massage, one at a time or together.",
+    duration: "60 to 90 min",
     priceFrom: "$130",
     featured: false,
     category: "Body",
@@ -66,8 +66,8 @@ export const SERVICES = [
     name: "Nail Artistry",
     tagline: "The finishing touch",
     description:
-      "Gel, hard gel extensions, and nail art by artists who take the craft seriously. Not an afterthought. An art form.",
-    duration: "60–120 min",
+      "Gel, hard gel extensions and nail art. Bring a picture, or let Jenna talk you into something.",
+    duration: "60 to 120 min",
     priceFrom: "$65",
     featured: false,
     category: "Nails",
@@ -129,15 +129,15 @@ export const TESTIMONIALS = [
 // categories match what is actually in each photo; width/height are the real
 // source dimensions so next/image reserves the right box (no layout shift).
 export const GALLERY_ITEMS = [
-  { id: 1, label: "Signature Facial",      category: "Skin",        src: "/images/gallery/gallery-1.webp", width: 1600, height: 2133 },
-  { id: 2, label: "Lived-in Balayage",     category: "Hair",        src: "/images/gallery/gallery-2.webp", width: 1600, height: 2133 },
-  { id: 3, label: "Bridal Updo",           category: "Bridal",      src: "/images/gallery/gallery-3.webp", width: 1600, height: 2133 },
-  { id: 4, label: "Chrome & Plum Gel",     category: "Nails",       src: "/images/gallery/gallery-4.webp", width: 1600, height: 1600 },
-  { id: 5, label: "Hot Stone Ritual",      category: "Body",        src: "/images/gallery/gallery-5.webp", width: 1600, height: 2133 },
-  { id: 6, label: "Brow & Lash Lift",      category: "Brow & Lash", src: "/images/gallery/gallery-6.webp", width: 1600, height: 1600 },
-  { id: 7, label: "Rose Petal Soak",       category: "Body",        src: "/images/gallery/gallery-7.webp", width: 1600, height: 900 },
-  { id: 8, label: "Bespoke Serum Edit",    category: "Skin",        src: "/images/gallery/gallery-8.webp", width: 1600, height: 2133 },
-  { id: 9, label: "Soft Almond Extensions", category: "Nails",      src: "/images/gallery/gallery-9.webp", width: 1600, height: 1986 },
+  { id: 1, label: "Signature Facial",      category: "Skin",        src: "/images/gallery/gallery-1.webp", width: 1200, height: 1600 },
+  { id: 2, label: "Lived-in Balayage",     category: "Hair",        src: "/images/gallery/gallery-2.webp", width: 1200, height: 1600 },
+  { id: 3, label: "Bridal Updo",           category: "Bridal",      src: "/images/gallery/gallery-3.webp", width: 1200, height: 1600 },
+  { id: 4, label: "Plum Gel",     category: "Nails",       src: "/images/gallery/gallery-4.webp", width: 1200, height: 1200 },
+  { id: 5, label: "Hot Stone Massage",      category: "Body",        src: "/images/gallery/gallery-5.webp", width: 1200, height: 1600 },
+  { id: 6, label: "Brow & Lash Lift",      category: "Brow & Lash", src: "/images/gallery/gallery-6.webp", width: 1200, height: 1200 },
+  { id: 7, label: "The body room",       category: "Body",        src: "/images/gallery/gallery-7.webp", width: 1600, height: 900 },
+  { id: 8, label: "Serums on the shelf",    category: "Skin",        src: "/images/gallery/gallery-8.webp", width: 1200, height: 1600 },
+  { id: 9, label: "Soft Almond Nails", category: "Nails",      src: "/images/gallery/gallery-9.webp", width: 1200, height: 1490 },
 ] as const;
 
 export const GALLERY_CATEGORIES = ["All", "Skin", "Hair", "Bridal", "Brow & Lash", "Body", "Nails"] as const;
@@ -145,7 +145,7 @@ export const GALLERY_CATEGORIES = ["All", "Skin", "Hair", "Bridal", "Brow & Lash
 // Everyone except the founder, who has her own section on the About page.
 export const TEAM = [
   { name: "Dominique Castillo",  role: "Senior colorist",      specialty: "Balayage and color correction",  src: "/images/team/team-4.webp" },
-  { name: "Suki Nakamura",       role: "Nail artist",          specialty: "Gel and soft almond extensions",  src: "/images/team/team-3.webp" },
+  { name: "Jenna Castell",       role: "Nail artist",          specialty: "Gel and soft almond extensions",  src: "/images/team/team-3.webp" },
   { name: "Rania Khalil",        role: "Brow and lash artist", specialty: "Brow shaping and lash lifts",  src: "/images/team/team-5.webp" },
   { name: "Celine Moreau",       role: "Skin and body therapist", specialty: "Peels, wraps and hot stone",  src: "/images/team/team-6.webp" },
 ] as const;
@@ -165,9 +165,9 @@ export const CONTACT_INFO = {
   // Approximate town center, used for the area map and structured data.
   areasServed: ["Larkmoor", "Cresswell", "Fenwick", "Stonebrook", "Summerlea", "Garland Park"],
   hours: {
-    weekday: "Tue–Fri: 9am – 7pm",
-    saturday: "Saturday: 9am – 6pm",
-    sunday: "Sunday: 10am – 4pm",
+    weekday: "Tuesday to Friday, 9am to 7pm",
+    saturday: "Saturday, 9am to 6pm",
+    sunday: "Sunday, 10am to 4pm",
   },
 } as const;
 

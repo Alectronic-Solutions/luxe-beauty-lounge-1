@@ -8,12 +8,12 @@ import { assetPath } from "@/lib/assetPath";
 import css from "@/components/home/alive.module.css";
 
 const PHOTO: Record<string, { src: string; alt: string }> = {
-  "signature-facial": { src: "gallery-1", alt: "A facialist rolling a rose quartz roller along a client's cheek" },
-  "balayage-color": { src: "gallery-2", alt: "Long hair with hand-painted caramel balayage" },
-  "bridal-packages": { src: "gallery-3", alt: "A bride's low updo pinned with small white flowers" },
-  "brow-lash": { src: "gallery-6", alt: "Close view of a groomed brow and lifted lashes" },
-  "body-treatments": { src: "gallery-5", alt: "Warm stones laid out on a folded towel" },
-  "nail-artistry": { src: "gallery-4", alt: "Plum and chrome gel nails" },
+  "signature-facial": { src: "gallery-1", alt: "A facialist's hands massaging a client's jaw" },
+  "balayage-color": { src: "gallery-2", alt: "A woman with dark roots melting into rose blonde hair" },
+  "bridal-packages": { src: "gallery-3", alt: "A bride's low bun pinned with white flowers and pearls" },
+  "brow-lash": { src: "gallery-6", alt: "Close view of a groomed brow and dark lashes" },
+  "body-treatments": { src: "gallery-5", alt: "Warm stones set along a client's back" },
+  "nail-artistry": { src: "gallery-4", alt: "Almond nails in dark plum gel" },
 };
 
 const VISIT = [

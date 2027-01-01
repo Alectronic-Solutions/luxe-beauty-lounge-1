@@ -188,12 +188,12 @@ export function BookingCTA() {
                 </div>
 
                 {/* Email */}
-                <FloatField label="Email Address *" id="b-email">
+                <FloatField label="Email *" id="b-email">
                   <input id="b-email" type="email" name="email" required autoComplete="email" placeholder=" " />
                 </FloatField>
 
                 {/* Service select, needs has-value class when chosen */}
-                <FloatField label="Service of Interest" id="b-service" hasValue={!!serviceVal}>
+                <FloatField label="What would you like done?" id="b-service" hasValue={!!serviceVal}>
                   <div className="relative">
                     <select
                       id="b-service"
@@ -213,7 +213,7 @@ export function BookingCTA() {
                 </FloatField>
 
                 {/* Preferred timing */}
-                <FloatField label="Preferred Days / Times" id="b-timing">
+                <FloatField label="Days and times that suit you" id="b-timing">
                   <input id="b-timing" type="text" name="preferred_time" placeholder=" " />
                 </FloatField>
 
@@ -230,11 +230,11 @@ export function BookingCTA() {
                   type="submit"
                   className="btn-primary w-full py-4 justify-center text-[0.95rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
                 >
-                  Send Inquiry
+                  Send my request
                 </button>
 
                 <p className="text-center font-body text-[0.95rem] text-ivory ">
-                  We respond to all inquiries within one business day.
+                  We answer within one business day.
                 </p>
               </form>
             </div>

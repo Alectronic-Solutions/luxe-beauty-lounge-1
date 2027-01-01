@@ -49,7 +49,7 @@ export function FloatingBookButton() {
         Call
       </a>
       <Link href="/booking" className="flex min-h-12 items-center justify-center rounded-full bg-rose-gold font-medium text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne">
-        Book Now
+        Book a visit
       </Link>
     </div>
   );

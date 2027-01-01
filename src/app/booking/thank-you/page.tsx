@@ -69,7 +69,7 @@ export default function ThankYouPage() {
               href="/services"
               className="btn-primary px-8 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
             >
-              Explore Services
+              See the services
             </Link>
             <Link
               href="/"

@@ -92,7 +92,7 @@ export function Footer() {
           {/* Col 2: Navigation */}
           <div className="pt-8 border-t border-ivory/[0.07] lg:pt-0 lg:border-t-0">
             <p className="font-body text-[0.95rem] text-rose-gold-light mb-5">
-              Navigate
+              Pages
             </p>
             <ul className="space-y-1" role="list">
               {NAV_LINKS.map(({ label, href }) => (
@@ -110,7 +110,7 @@ export function Footer() {
                   href="/booking"
                   className="group inline-flex items-center gap-2 py-1.5 font-body text-[0.95rem] text-rose-gold hover:text-rose-gold-light transition-colors duration-300"
                 >
-                  Book Now
+                  Book a visit
                 </Link>
               </li>
             </ul>
@@ -138,7 +138,7 @@ export function Footer() {
           {/* Col 4: Contact + hours */}
           <div className="col-span-2 lg:col-span-1 pt-8 border-t border-ivory/[0.07] lg:pt-0 lg:border-t-0">
             <p className="font-body text-[0.95rem] text-rose-gold-light mb-5">
-              Find Us
+              Find us
             </p>
 
             <div className="sm:grid sm:grid-cols-2 lg:block gap-x-6">
@@ -215,14 +215,16 @@ export function Footer() {
             <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="text-ivory hover:text-champagne transition-colors duration-300">
               Alectronic Solutions
             </a>
-            . Treatment photos:{" "}
+            . Photos from Pexels:{" "}
             {[["Shiny Diamond", "shiny-diamond"], ["Gustavo Fring", "gustavo-fring"], ["Ionela Mat", "ionela-mat-268382825"], ["Masood Aslami", "masoodaslami"], ["Gabriel Puyén", "gabrielpuyen"], ["Fall Fall", "fall-fall-516408511"]].map(([name, user], i) => (
               <span key={user}>
                 {i > 0 && ", "}
                 <a href={`https://www.pexels.com/@${user}/`} target="_blank" rel="noopener noreferrer" className="text-ivory hover:text-champagne transition-colors duration-300">{name}</a>
               </span>
             ))}
-            , Pexels
+            {[["Kampus Production", 8834088], ["Ivan S", 5659020], ["Arina Krasnikova", 7752412], ["Luis Morales Torres", 41757814], ["Casa Rio Beauty Salon", 41062000], ["Rita Bepita", 36593691], ["Kaboompics", 7588357], ["Max Vakhtbovych", 6899554], ["Polina", 8100691], ["elena_ sher", 34941685], ["cottonbro studio", 3993455], ["Maria Isadora", 18090215], ["Тарапата Анна", 10600182]].map(([name, id]) => (
+              <span key={id}>, <a href={`https://www.pexels.com/photo/${id}/`} target="_blank" rel="noopener noreferrer" className="text-ivory hover:text-champagne transition-colors duration-300">{name}</a></span>
+            ))}
           </p>
         </div>
       </div>

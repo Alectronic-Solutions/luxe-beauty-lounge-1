@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { SERVICES } from "@/lib/constants";
 
-// Reads "90 min", "45–75 min" and "2–4 hrs" into minutes. Bridal is quoted by hand, so it is left out.
+// Reads "90 min", "45 to 75 min" and "2 to 4 hrs" into minutes. Bridal is quoted by hand, so it is left out.
 function minutes(text: string): [number, number] | null {
   const n = text.match(/\d+/g)?.map(Number);
   if (!n) return null;
