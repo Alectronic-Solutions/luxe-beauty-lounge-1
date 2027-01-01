@@ -14,6 +14,7 @@ const ROUTES: { path: string; changeFrequency: ChangeFreq; priority: number }[] 
   { path: "/gallery/", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacy-policy/", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms-of-service/", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/accessibility/", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

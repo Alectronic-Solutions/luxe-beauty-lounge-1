@@ -207,10 +207,12 @@ export function Footer() {
             &copy; {new Date().getFullYear()} Luxe Beauty Lounge. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-5 text-ivory">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 text-ivory">
             <Link href="/privacy-policy" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Privacy Policy</Link>
             <span aria-hidden>·</span>
             <Link href="/terms-of-service" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Terms of Service</Link>
+            <span aria-hidden>·</span>
+            <Link href="/accessibility" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Accessibility</Link>
           </div>
 
           <p className="text-ivory">
