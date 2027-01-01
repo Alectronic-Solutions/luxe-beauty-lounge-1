@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { TEAM } from "@/lib/constants";
 import { assetPath } from "@/lib/assetPath";
+import css from "@/components/home/alive.module.css";
 
 export default function AboutPage() {
   return (
@@ -14,8 +15,12 @@ export default function AboutPage() {
 
         <section aria-labelledby="story-title" className="bg-white">
           <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
+            <div className={css.portrait}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={assetPath("/images/about-founder.webp")} srcSet={`${assetPath("/images/about-founder-sm.webp")} 720w, ${assetPath("/images/about-founder.webp")} 1920w`} sizes="(min-width: 1024px) 50vw, 100vw" alt="Isabelle Laurent in the studio" width={1920} height={2560} className="h-[60svh] w-full object-cover object-top lg:h-full lg:max-h-[52rem]" />
+              <span aria-hidden className={`${css.silk} ${css.left}`} />
+              <span aria-hidden className={`${css.silk} ${css.right}`} />
+            </div>
             <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-20">
               <h2 id="story-title" className="font-display text-[clamp(2rem,3.6vw,3.25rem)] text-plum">How it started</h2>
               <div className="mt-6 max-w-[36rem] space-y-5 text-lg leading-relaxed">

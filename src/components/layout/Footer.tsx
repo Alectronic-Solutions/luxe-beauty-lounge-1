@@ -101,7 +101,6 @@ export function Footer() {
                     href={href}
                     className="group inline-flex items-center gap-2 py-1.5 font-body text-[0.95rem] text-ivory hover:text-ivory transition-colors duration-300"
                   >
-                    <span className="hidden md:inline-block w-3 h-px bg-rose-gold/0 group-hover:bg-rose-gold/70 transition-all duration-300 group-hover:w-4" aria-hidden />
                     {label}
                   </Link>
                 </li>
@@ -111,7 +110,6 @@ export function Footer() {
                   href="/booking"
                   className="group inline-flex items-center gap-2 py-1.5 font-body text-[0.95rem] text-rose-gold hover:text-rose-gold-light transition-colors duration-300"
                 >
-                  <span className="hidden md:inline-block w-3 h-px bg-rose-gold/50 group-hover:bg-rose-gold transition-all duration-300 group-hover:w-4" aria-hidden />
                   Book Now
                 </Link>
               </li>
@@ -130,7 +128,6 @@ export function Footer() {
                     href={`/services#${s.id}`}
                     className="group inline-flex items-center gap-2 py-1.5 font-body text-[0.95rem] text-ivory hover:text-ivory transition-colors duration-300"
                   >
-                    <span className="hidden md:inline-block w-3 h-px bg-rose-gold/0 group-hover:bg-rose-gold/70 transition-all duration-300 group-hover:w-4" aria-hidden />
                     {s.name}
                   </Link>
                 </li>
@@ -202,7 +199,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-4 text-[0.95rem] text-center lg:text-left">
+        <div className="grid gap-3 pt-6 text-[0.95rem] text-center lg:grid-cols-[1fr_auto] lg:gap-x-10 lg:text-left">
           <p className="text-ivory ">
             &copy; {new Date().getFullYear()} Luxe Beauty Lounge. All rights reserved.
           </p>
@@ -215,7 +212,7 @@ export function Footer() {
             <Link href="/accessibility" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Accessibility</Link>
           </div>
 
-          <p className="text-ivory">
+          <p className="text-ivory lg:col-span-2">
             Demo site by{" "}
             <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="text-ivory hover:text-champagne transition-colors duration-300">
               Alectronic Solutions

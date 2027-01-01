@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SERVICES } from "@/lib/constants";
 import { assetPath } from "@/lib/assetPath";
+import css from "@/components/home/alive.module.css";
 
 const PHOTO: Record<string, { src: string; alt: string }> = {
   "signature-facial": { src: "gallery-1", alt: "A facialist rolling a rose quartz roller along a client's cheek" },
@@ -36,9 +37,11 @@ export default function ServicesPage() {
 
         {SERVICES.map((s, i) => (
           <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className={i % 2 ? "bg-ivory-dark" : "bg-white"}>
-            <div className={`mx-auto grid max-w-[1440px] md:grid-cols-2 ${i % 2 ? "md:[&>img]:order-last" : ""}`}>
+            <div className={`mx-auto grid max-w-[1440px] md:grid-cols-2 ${i % 2 ? "md:[&>div:first-child]:order-last" : ""}`}>
+              <div className={`${css.window} relative aspect-[4/3] overflow-hidden md:aspect-auto md:min-h-[36rem]`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={assetPath(`/images/gallery/${PHOTO[s.id].src}.webp`)} srcSet={`${assetPath(`/images/gallery/${PHOTO[s.id].src}-sm.webp`)} 720w, ${assetPath(`/images/gallery/${PHOTO[s.id].src}.webp`)} 1600w`} sizes="(min-width: 768px) 50vw, 100vw" alt={PHOTO[s.id].alt} loading={i ? "lazy" : "eager"} decoding="async" width={1600} height={1200} className="aspect-[4/3] h-full w-full object-cover md:aspect-auto md:max-h-[36rem]" />
+              <img src={assetPath(`/images/gallery/${PHOTO[s.id].src}.webp`)} srcSet={`${assetPath(`/images/gallery/${PHOTO[s.id].src}-sm.webp`)} 720w, ${assetPath(`/images/gallery/${PHOTO[s.id].src}.webp`)} 1600w`} sizes="(min-width: 768px) 50vw, 100vw" alt={PHOTO[s.id].alt} loading={i ? "lazy" : "eager"} decoding="async" width={1600} height={1200} className="absolute inset-0 h-full w-full object-cover" />
+              </div>
               <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-16 lg:py-16">
                 <h2 id={`${s.id}-title`} className="font-display text-[clamp(2rem,3.6vw,3.25rem)] text-plum">{s.name}</h2>
                 <p className="mt-3 text-xl font-medium text-plum">From {s.priceFrom}, {s.duration === "Custom" ? "length to suit the party" : s.duration}</p>
