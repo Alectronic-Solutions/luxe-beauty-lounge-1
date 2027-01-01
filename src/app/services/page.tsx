@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { VisitBuilder } from "@/components/services/VisitBuilder";
 import { SERVICES } from "@/lib/constants";
 import { assetPath } from "@/lib/assetPath";
 import css from "@/components/home/alive.module.css";
@@ -53,7 +54,9 @@ export default function ServicesPage() {
           </section>
         ))}
 
-        <section aria-labelledby="visit-title" className="section-py bg-plum text-white">
+        <VisitBuilder />
+
+        <section aria-labelledby="visit-title" className="section-py bg-white text-plum">
           <div className="container-luxury">
             <h2 id="visit-title" className="font-display text-[clamp(2rem,3.6vw,3.25rem)]">How a visit goes</h2>
             <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
