@@ -11,6 +11,7 @@ import { BASE_PATH, SITE_URL, canonical } from "@/lib/site";
 import { DemoChat } from "@/components/DemoChat";
 import DemoNotice from "./DemoNotice";
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/layout/SampleBar';
+import ThankYou from '@/components/ThankYou';
 
 const bodoni = localFont({
   src: [
@@ -116,7 +117,8 @@ export default function RootLayout({
           {children}
           <DemoNotice />
           <FloatingBookButton />
-          <DemoChat
+          <ThankYou />
+        <DemoChat
             site="luxe-beauty"
             name="Luxe Beauty Lounge"
             note="AI assistant for a fictional salon. It can make mistakes, and it cannot hold an appointment."

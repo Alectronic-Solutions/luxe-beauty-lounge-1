@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { CONTACT_INFO, SERVICES } from "@/lib/constants";
-import { ThankYouModal } from "@/components/ui/ThankYouModal";
+import { sayThanks } from "@/components/ThankYou";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -45,7 +45,6 @@ const SelectChevron = () => (
 
 export function BookingCTA() {
   const [serviceVal, setServiceVal] = useState("");
-  const [modalOpen, setModalOpen] = useState(false);
 
   return (
     <>
@@ -168,12 +167,10 @@ export function BookingCTA() {
               <form
                 className="space-y-7"
                 onSubmit={(e) => {
-                  // Demo build: native validation runs first, then we show the
-                  // confirmation instead of posting to FormSubmit.
                   e.preventDefault();
                   e.currentTarget.reset();
                   setServiceVal("");
-                  setModalOpen(true);
+                  sayThanks();
                 }}
               >
 
@@ -243,7 +240,6 @@ export function BookingCTA() {
         </div>
       </div>
     </section>
-    <ThankYouModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );
 }

@@ -41,8 +41,8 @@ export function FloatingBookButton() {
   // The right end is left open for the round chat button, which sits in the same bar.
   return (
     <div
-      {...(show ? {} : ({ inert: "" } as object))}
-      className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_1.4fr] gap-2 bg-plum pl-3 pr-[5.25rem] pt-3 transition-transform duration-300 ease-out motion-reduce:transition-none lg:hidden ${show ? "" : "translate-y-full"}`}
+      inert={!show}
+      role="region" aria-label="Quick contact" data-action-bar className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_1.4fr] gap-2 bg-plum pl-3 pr-3 pt-3 transition-transform duration-300 ease-out motion-reduce:transition-none lg:hidden ${show ? "" : "translate-y-full"}`}
       style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
     >
       <a href={CONTACT_INFO.phoneHref} className="flex min-h-12 items-center justify-center rounded-full border border-ivory/60 text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne">

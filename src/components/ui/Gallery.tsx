@@ -36,12 +36,13 @@ export function GalleryTile({
   return (
     <button
       type="button"
+      aria-label={`View larger: ${item.label}`}
       onClick={() => onOpen(item)}
       className="group relative block w-full overflow-hidden rounded-[14px] sm:rounded-[18px] cursor-zoom-in bg-plum/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-gold"
     >
       <Image
         src={assetPath(item.src)}
-        alt={item.label}
+        alt=""
         width={item.width}
         height={item.height}
         sizes={sizes}
@@ -52,7 +53,7 @@ export function GalleryTile({
       {/* Caption: on hover for mouse users, always visible on touch screens */}
       <span
         className="absolute inset-0 flex flex-col justify-end p-3 sm:p-5 text-left opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300"
-        style={{ background: "linear-gradient(to top,rgba(28,11,46,0.8) 0%,rgba(28,11,46,0.25) 45%,transparent 70%)" }}
+        style={{ background: "linear-gradient(to top,rgba(28,11,46,0.88) 0%,rgba(28,11,46,0.7) 2.75rem,transparent 6rem)" }}
       >
         <span className="block font-display text-[0.95rem] sm:text-xl text-ivory leading-tight">
           {item.label}

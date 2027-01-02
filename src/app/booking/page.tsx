@@ -6,7 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CONTACT_INFO, SERVICES } from "@/lib/constants";
-import { ThankYouModal } from "@/components/ui/ThankYouModal";
+import { sayThanks } from "@/components/ThankYou";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const VP = { once: true, amount: 0.15 } as const;
@@ -14,7 +14,7 @@ const VP = { once: true, amount: 0.15 } as const;
 
 const LABEL = "block font-body text-base font-medium text-charcoal mb-1.5";
 const FIELD =
-  "w-full bg-transparent border-0 border-b border-charcoal/60 focus:border-rose-gold outline-none py-2.5 font-body text-lg text-charcoal placeholder:text-charcoal/70 transition-colors duration-300";
+  "w-full bg-transparent border-0 border-b border-charcoal/60 outline-none focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-plum py-2.5 font-body text-lg text-charcoal placeholder:text-charcoal/70 transition-colors duration-300";
 const EYEBROW = "font-display text-xl text-plum mb-1.5";
 
 /* ── Towns served, in words ── */
@@ -89,7 +89,6 @@ function FaqItem({ faq, isOpen, onToggle }: { faq: typeof FAQS[number]; isOpen: 
 
 export default function BookingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [modalOpen, setModalOpen] = useState(false);
   const [service, setService] = useState("");
 
   // Pre-select the service when arriving from a "Book this" link
@@ -125,12 +124,10 @@ export default function BookingPage() {
                 <form
                   className="space-y-8"
                   onSubmit={(e) => {
-                    // Demo build: native validation runs first, then we show the
-                    // confirmation instead of posting to FormSubmit.
                     e.preventDefault();
                     e.currentTarget.reset();
                     setService("");
-                    setModalOpen(true);
+                    sayThanks();
                   }}
                 >
                   <div>
@@ -264,7 +261,6 @@ export default function BookingPage() {
         </section>
       </main>
       <Footer />
-      <ThankYouModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );
 }

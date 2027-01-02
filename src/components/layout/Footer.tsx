@@ -1,15 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { NAV_LINKS, SERVICES, CONTACT_INFO } from "@/lib/constants";
-import { ThankYouModal } from "@/components/ui/ThankYouModal";
+import { sayThanks } from "@/components/ThankYou";
 
 /* Social SVG icons */
 
 export function Footer() {
-  const [modalOpen, setModalOpen] = useState(false);
-
   return (
     <>
     <footer className="relative bg-plum overflow-hidden" aria-label="Site footer">
@@ -38,9 +35,9 @@ export function Footer() {
             <form
               className="flex-shrink-0 w-full md:w-auto"
               aria-label="Newsletter signup"
-              onSubmit={(e) => { e.preventDefault(); e.currentTarget.reset(); setModalOpen(true); }}
+              onSubmit={(e) => { e.preventDefault(); sayThanks(e.currentTarget); }}
             >
-              <div className="flex gap-0 rounded-pill overflow-hidden border border-ivory/12 focus-within:border-rose-gold/50 transition-colors duration-300 w-full md:w-[360px]">
+              <div className="flex gap-0 rounded-pill overflow-hidden border border-ivory/60 has-[input:focus]:outline has-[input:focus]:outline-2 has-[input:focus]:outline-offset-2 has-[input:focus]:outline-champagne w-full md:w-[360px]">
                 <input
                   type="email"
                   name="email"
@@ -208,6 +205,7 @@ export function Footer() {
             <Link href="/privacy-policy" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Privacy Policy</Link>
             <Link href="/terms-of-service" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Terms of Service</Link>
             <Link href="/accessibility" className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Accessibility</Link>
+            <button type="button" data-ask className="whitespace-nowrap py-2 hover:text-ivory transition-colors duration-300">Ask a question</button>
           </div>
 
           <p className="text-ivory lg:col-span-2">
@@ -229,12 +227,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
-    <ThankYouModal
-      open={modalOpen}
-      onClose={() => setModalOpen(false)}
-      title="You would be on the list"
-      message="This is a demo salon, so nothing was sent. On a working site you would get seasonal news and first pick of new treatments."
-    />
     </>
   );
 }
