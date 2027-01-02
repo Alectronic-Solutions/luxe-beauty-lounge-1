@@ -1,0 +1,35 @@
+{
+ "name": "Luxe Beauty Lounge",
+ "phone": "(209) 555-0144",
+ "tz": "America/Los_Angeles",
+ "hours": {
+  "0": [
+   10,
+   16
+  ],
+  "2": [
+   9,
+   19
+  ],
+  "3": [
+   9,
+   19
+  ],
+  "4": [
+   9,
+   19
+  ],
+  "5": [
+   9,
+   19
+  ],
+  "6": [
+   9,
+   18
+  ]
+ },
+ "next": "the Booking page or a call",
+ "pages": "/services/, /booking/, /gallery/, /about/",
+ "rules": "- Prices are starting prices. The exact price comes after the free consultation.\n- When someone says how long they have: 45 to 75 minutes is brows and lashes, 60 to 120 is nails, 60 to 90 is a body treatment, 90 is the Signature Facial, 2 to 4 hours is balayage and color.\n- Allergies, pregnancy, recent peels, retinoids, broken skin or a medical condition: do not say a treatment is safe. Tell them to mention it when booking and to check with their doctor.\n- The street address is only sent with an appointment confirmation.",
+ "facts": "Private studio in downtown Larkmoor, California. Closed Mondays. Hours: Tuesday to Friday 9 AM to 7 PM, Saturday 9 AM to 6 PM, Sunday 10 AM to 4 PM.\n\nFrom the services page:\nSix services, done properly\nWe offer fewer than most salons, on purpose. Every first visit starts with a free consultation.\nSignature Facial\nBalayage & Color\nBridal Packages\nBrow & Lash Artistry\nBody Treatments\nNail Artistry\nFrom $185, 90 min\nNinety minutes that start with a close look at your skin. What goes on it depends on what we see.\nCleanse, exfoliation, extractions, mask and a lymphatic massage are always part of it. The rest depends on what we find.\nBook signature facial\nFrom $220, 2 to 4 hrs\nColor painted on by hand, so it grows out softly and you can go longer between visits.\nBook balayage & color\nFrom $350, length to suit the party\nHair and makeup for the bride and whoever is standing up with her. Includes a trial, and we can come to you.\nBook bridal packages\nFrom $75, 45 to 75 min\nBrows mapped, tinted and laminated. Lash lifts and tints instead of false lashes.\nBook brow & lash artistry\nFrom $130, 60 to 90 min\nWraps, scrubs and hot stone massage, one at a time or together.\nBook body treatments\nFrom $65, 60 to 120 min\nGel, hard gel extensions and nail art. Bring a picture, or let Jenna talk you into something.\nBook nail artistry\nPut a visit together\nChoose what you would like done.Signature Facialfrom $185Balayage & Colorfrom $220Brow & Lash Artistryfrom $75Body Treatmentsfrom $130Nail Artistryfrom $65\nfrom $260\nBetween 2 hr 15 min and 2 hr 45 min. Arrive at 10:00 and you are out by 12:45.\n10:0012:303:005:308:00\nAsk for this visit\nStarting prices. Your final price and time are agreed at the consultation. Bridal is quoted separately.\nHow a visit goes\nWe talk\nFifteen minutes, free on your first visit. We listen before we touch.\nWe look\nYour skin, your hair, or both, before anything is decided.\nWe work\nOne client per room. Nobody is waiting for you to finish.\nYou leave with a plan\nWhat to do at home, and when it is worth coming back.\n\nFrom the about page:\nFive people, one client per room\nLuxe is not the biggest salon in Larkmoor. It is the one that never double-books.\nHow it started\nIsabelle Laurent worked as a facialist in San Francisco and at a resort in Napa. The part she remembered was never the product. It was whether the person doing the work was paying attention.\nShe moved back to Larkmoor to be near family and opened Luxe in 2013, in a converted Victorian just off downtown. The rule on day one was one client per room, and it has not changed.\nThere are five people here now, counting her. Isabelle still does most of the facials.\nWho else you might see\nDominique Castillo\nSenior colorist\nBalayage and color correction\nJenna Castell\nNail artist\nGel and soft almond extensions\nRania Khalil\nBrow and lash artist\nBrow shaping and lash lifts\nCeline Moreau\nSkin and body therapist\nPeels, wraps and hot stone\nBook a visit\n\nFrom the booking page:\nYour visit starts with a conversation\nSend us a message and we'll respond within one business day to confirm availability and discuss what you're looking for.\nAsk for a time\nFind us\nLocation\nLarkmoor, California\nPrivate studio in downtown Larkmoor. The exact address is shared when your appointment is confirmed.\nPhone\n(209) 555-0144\nHours\nTuesday to Friday, 9am to 7pm\nSaturday, 9am to 6pm\nSunday, 10am to 4pm\nClosed Mondays\nEmail\nhello@luxebeautylounge.example\nClients visit from\nLarkmoor, Cresswell, Fenwick, Stonebrook, Summerlea, Garland Park and beyond.\nBefore you book\nDo you take walk-ins?\nHo"
+}

@@ -1,0 +1,31 @@
+/* Movement below the opening. The gallery columns drift past each other, the silk draws back from the founder's
+   portrait, and each treatment photo opens like a compact. It all follows the scroll. Without scroll timelines,
+   or with reduced motion, everything is simply in place. */
+.silk { position: absolute; top: 0; bottom: 0; width: 51%; transform: scaleX(0); background: repeating-linear-gradient(90deg, #2c1444 0 2.5%, #1c0b2e 6%, #3a1d58 9%, #24103a 12.5%); }
+.left { left: 0; transform-origin: left; }
+.right { right: 0; transform-origin: right; }
+/* A treatment photo moves slowly behind its frame. */
+.window img { scale: 1.1; }
+.portrait { position: relative; overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .compact { animation: open linear both; animation-timeline: view(); animation-range: entry 20% cover 32%; }
+    .window { view-timeline: --window; }
+    .window img { animation: glide linear both; animation-timeline: --window; }
+    .portrait { view-timeline: --portrait; }
+    .silk { animation: draw linear both; animation-timeline: --portrait; animation-range: entry 35% cover 48%; }
+    .columns { view-timeline: --columns; }
+    .columns > * { animation: drift linear both; animation-timeline: --columns; --d: 2.5rem; }
+    .columns > :nth-child(n + 4) { --d: -2.5rem; }
+  }
+}
+@media (min-width: 1024px) {
+  .columns > :nth-child(n) { --d: 5rem; }
+  .columns > :nth-child(n + 3) { --d: -3.5rem; }
+  .columns > :nth-child(n + 5) { --d: 7.5rem; }
+}
+@keyframes open { from { clip-path: circle(22% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes draw { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes drift { from { transform: translateY(var(--d)); } to { transform: translateY(calc(var(--d) * -1)); } }
+@keyframes glide { from { transform: translateY(-4%); } to { transform: translateY(4%); } }

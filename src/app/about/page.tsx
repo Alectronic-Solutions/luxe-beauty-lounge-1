@@ -1,261 +1,54 @@
-"use client";
-
-import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { TEAM } from "@/lib/constants";
 import { assetPath } from "@/lib/assetPath";
-import { TEAM as TEAM_DATA } from "@/lib/constants";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const VP = { once: true, amount: 0.15 } as const;
-
-const container = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
-};
-const item = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE } },
-};
-
-const VALUES = [
-  { num: "01", title: "Precision",     body: "We don't rush. Every service is given the time it deserves, and every detail is attended to, because the details are what make the difference." },
-  { num: "02", title: "Discretion",    body: "Our space is calm by design. We attract clients who value quiet focus over social buzz, and we protect that environment fiercely." },
-  { num: "03", title: "Education",     body: "Our team holds continued certifications and trains annually with the world's leading product houses. Expertise isn't optional here, it's foundational." },
-  { num: "04", title: "Individuality", body: "There is no standard protocol. Every client receives a consultation, and every treatment is built around what they actually need, not what's easiest to deliver." },
-];
-
-const TEAM = TEAM_DATA.map((member) => ({ ...member, src: assetPath(member.src) }));
+import css from "@/components/home/alive.module.css";
 
 export default function AboutPage() {
   return (
     <>
       <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <PageHeader
-          eyebrow="Our Story"
-          title={<>Built with intention.<span className="italic text-rose-gold"> Run with conviction.</span></>}
-          subtitle="Luxe Beauty Lounge is not the largest salon in Westfield. It's the most deliberate one."
-        />
+        <PageHeader photo="serum" title="Five people, one client per room" subtitle="Luxe is not the biggest salon in Larkmoor. It is the one that never double-books." />
 
-        {/* ── Founder story ── */}
-        <section className="section-py" style={{ background: "#FAF7F2" }}>
-          <div className="container-luxury">
-            <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-12 xl:gap-20 items-start">
-
-              {/* Portrait */}
-              <motion.div
-                initial={{ opacity: 0, x: -32 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={VP}
-                transition={{ duration: 0.75, ease: EASE }}
-                className="relative w-full max-w-md mx-auto lg:mx-0 lg:w-[400px] xl:w-[440px] shrink-0 mb-6 lg:mb-0"
-              >
-                <div className="absolute inset-0 rounded-[28px] translate-x-4 translate-y-4 pointer-events-none" style={{ background: "linear-gradient(145deg,rgba(200,149,108,0.28) 0%,rgba(200,149,108,0.06) 100%)", border: "1px solid rgba(200,149,108,0.22)" }} aria-hidden />
-                <div className="relative rounded-[24px] overflow-hidden" style={{ boxShadow: "0 0 0 1px rgba(200,149,108,0.55), 0 0 0 4px rgba(200,149,108,0.07), 0 24px 48px rgba(28,11,46,0.18)" }}>
-                  <div className="aspect-[3/4] w-full relative">
-                    <Image
-                      src={assetPath("/images/about-founder.webp")}
-                      alt="Isabelle Laurent, Founder and Creative Director of Luxe Beauty Lounge"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 440px"
-                      className="object-cover object-top"
-                      priority
-                      unoptimized
-                    />
-                    <div className="absolute bottom-0 inset-x-0 p-6" style={{ background: "linear-gradient(to top,rgba(28,11,46,0.92) 0%,rgba(28,11,46,0.5) 60%,transparent 100%)" }}>
-                      <p className="font-display text-lg font-light text-ivory">Isabelle Laurent</p>
-                      <p className="font-body text-[0.72rem] tracking-[0.16em] uppercase text-champagne/55 mt-1">Founder &amp; Creative Director</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="hidden sm:block absolute -bottom-6 -left-6 rounded-[14px] py-4 px-5 z-10" style={{ background: "rgba(28,11,46,0.92)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", border: "1px solid rgba(200,149,108,0.22)", boxShadow: "0 8px 24px rgba(28,11,46,0.35)" }}>
-                  <p className="font-display font-light text-ivory leading-none" style={{ fontSize: "1.9rem" }}>12+</p>
-                  <p className="font-body text-[0.68rem] text-ivory/50 mt-1.5 leading-snug max-w-[110px]">Years of mastery in luxury beauty</p>
-                </div>
-                <div className="absolute -top-4 -right-2 sm:-top-5 sm:-right-5 w-14 h-14 pointer-events-none" aria-hidden>
-                  <div className="absolute top-0 right-0 w-full h-px bg-rose-gold/50" />
-                  <div className="absolute top-0 right-0 w-px h-full bg-rose-gold/50" />
-                  <div className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-rose-gold translate-x-[3px] -translate-y-[3px]" />
-                </div>
-              </motion.div>
-
-              {/* Text column */}
-              <motion.div
-                variants={container}
-                initial="hidden"
-                whileInView="visible"
-                viewport={VP}
-                className="lg:pt-2"
-              >
-                <motion.p variants={item} className="font-body text-[0.65rem] tracking-[0.3em] uppercase text-rose-gold-deep mb-6">The Founder</motion.p>
-                <motion.h2 variants={item} className="font-display font-light text-plum text-balance leading-tight mb-8" style={{ fontSize: "clamp(1.75rem,3vw,2.75rem)" }}>
-                  The lounge that Westfield didn&apos;t know it needed.
-                </motion.h2>
-                <motion.div variants={item} className="space-y-5 font-body font-light text-charcoal/65 leading-[1.8]" style={{ fontSize: "clamp(0.9rem,1.1vw,1rem)" }}>
-                  <p>
-                    <span aria-hidden className="float-left font-display font-light text-rose-gold leading-[0.8] select-none mr-2 mt-1" style={{ fontSize: "clamp(4rem,6vw,5.5rem)" }}>I</span>
-                    <span className="sr-only">I</span>sabelle Laurent spent eleven years working across New York and Paris, first as a facialist at a destination resort in the Hudson Valley, then as creative director for a luxury cosmetics house in Saint-Germain. She understood, intimately, what made a beauty experience truly elevated: it wasn&apos;t the product. It was the practitioner&apos;s attention.
-                  </p>
-                  <p>When she returned to New Jersey to be closer to family, she noticed that the suburb she grew up in had everything, except a place that took beauty seriously. Not as performance, not as trend, but as craft.</p>
-                  <p>Luxe Beauty Lounge opened in 2013 in a converted Victorian just off downtown Westfield. The waiting list began the third week. Today, the team has grown to six practitioners, each hand-selected and trained to Isabelle&apos;s specifications, and the list hasn&apos;t gotten shorter.</p>
-                </motion.div>
-                <motion.blockquote variants={item} className="mt-10 pl-5 border-l-2 border-rose-gold/50">
-                  <p className="font-display italic text-plum/65 leading-snug" style={{ fontSize: "clamp(1.1rem,1.8vw,1.3rem)" }}>
-                    &ldquo;Offer fewer things than you could, and do every one of them better than anyone else.&rdquo;
-                  </p>
-                  <footer className="mt-3 font-body text-xs tracking-[0.18em] uppercase text-charcoal/65">Isabelle Laurent</footer>
-                </motion.blockquote>
-                <motion.div variants={item} whileHover={{ x: 3 }} transition={{ duration: 0.2 }}>
-                  <Link
-                    href="/booking"
-                    className="group mt-10 inline-flex items-center gap-2.5 font-body text-[0.8rem] tracking-[0.12em] uppercase text-plum border border-plum/25 hover:border-plum/60 hover:bg-plum/5 rounded-pill px-7 py-3.5 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-gold"
-                  >
-                    Book a Visit
-                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden className="transition-transform duration-200 group-hover:translate-x-1"><path d="M1 4H11M8 1L11 4L8 7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  </Link>
-                </motion.div>
-              </motion.div>
+        <section aria-labelledby="story-title" className="bg-white">
+          <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
+            <div className={css.portrait}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assetPath("/images/about-founder.webp")} srcSet={`${assetPath("/images/about-founder-sm.webp")} 720w, ${assetPath("/images/about-founder.webp")} 1440w`} sizes="(min-width: 1024px) 50vw, 100vw" alt="Isabelle Laurent, in a dark blouse, smiles down at a client in a salon cape" width={1440} height={1920} className="h-[60svh] w-full object-cover object-[50%_35%] lg:h-full lg:max-h-[52rem]" />
+              <span aria-hidden className={`${css.silk} ${css.left}`} />
+              <span aria-hidden className={`${css.silk} ${css.right}`} />
+            </div>
+            <div className="flex flex-col justify-center px-[clamp(1.5rem,6vw,4.5rem)] py-14 lg:px-20">
+              <h2 id="story-title" className="font-display text-[clamp(2rem,3.6vw,3.25rem)] text-plum">How it started</h2>
+              <div className="mt-6 max-w-[36rem] space-y-5 text-lg leading-relaxed">
+                <p>Isabelle Laurent worked as a facialist in San Francisco and at a resort in Napa. The part she remembered was never the product. It was whether the person doing the work was paying attention.</p>
+                <p>She moved back to Larkmoor to be near family and opened Luxe in 2013, in a converted Victorian just off downtown. The rule on day one was one client per room, and it has not changed.</p>
+                <p>There are five people here now, counting her. Isabelle still does most of the facials.</p>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ── Stats strip ── */}
-        <section className="section-py-sm" style={{ background: "#F5E6C8" }}>
+        <section aria-labelledby="team-title" className="section-py bg-ivory-dark">
           <div className="container-luxury">
-            <motion.div
-              variants={container}
-              initial="hidden"
-              whileInView="visible"
-              viewport={VP}
-              className="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 md:gap-8 md:divide-x divide-champagne-dark/40"
-            >
-              {[
-                { num: "2013", label: "Year founded" },
-                { num: "800+", label: "Clients served" },
-                { num: "6",    label: "Expert practitioners" },
-                { num: "12+",  label: "Years of mastery" },
-              ].map((s, i) => (
-                <motion.div key={s.label} variants={item} className={`text-center ${i !== 0 ? "md:pl-8" : ""}`}>
-                  <p className="font-display font-light text-plum" style={{ fontSize: "clamp(2rem,4vw,3rem)" }}>{s.num}</p>
-                  <p className="font-body text-xs tracking-[0.18em] uppercase text-charcoal/65 mt-2">{s.label}</p>
-                </motion.div>
+            <h2 id="team-title" className="font-display text-[clamp(2rem,3.6vw,3.25rem)] text-plum">Who else you might see</h2>
+            <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 lg:grid-cols-4">
+              {TEAM.map((m) => (
+                <li key={m.name}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={assetPath(m.src.replace(".webp", "-sm.webp"))} alt={m.name} loading="lazy" decoding="async" width={720} height={960} className="aspect-[4/5] w-full rounded-lg object-cover object-top" />
+                  <h3 className="mt-3 font-display text-xl text-plum sm:text-2xl">{m.name}</h3>
+                  <p className="mt-1 leading-snug">{m.role}</p>
+                  <p className="mt-1 leading-snug">{m.specialty}</p>
+                </li>
               ))}
-            </motion.div>
+            </ul>
+            <p className="mt-12"><Link href="/booking" className="btn-primary">Book a visit</Link></p>
           </div>
         </section>
-
-        {/* ── Values ── */}
-        <section className="section-py" style={{ background: "#1C0B2E" }}>
-          <div className="container-luxury">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.55 }}>
-              <p className="font-body text-[0.65rem] tracking-[0.3em] uppercase text-rose-gold mb-4">What We Stand For</p>
-              <h2 className="font-display font-light text-ivory text-balance mb-16 max-w-lg" style={{ fontSize: "clamp(1.75rem,3.5vw,2.75rem)" }}>
-                Four things we refuse to compromise on.
-              </h2>
-            </motion.div>
-            <motion.div
-              variants={container}
-              initial="hidden"
-              whileInView="visible"
-              viewport={VP}
-              className="grid grid-cols-1 md:grid-cols-2 gap-0"
-            >
-              {VALUES.map((v, i) => (
-                <motion.div
-                  key={v.title}
-                  variants={item}
-                  className={`border-ivory/[0.07] py-8 md:p-10 ${i % 2 === 0 ? "md:border-r md:pl-0" : ""} ${i < 3 ? "border-b" : ""} ${i === 2 ? "md:border-b-0" : ""}`}
-                  style={{ borderStyle: "solid" }}
-                >
-                  <span className="font-display font-light text-rose-gold/40" style={{ fontSize: "2.5rem", lineHeight: 1 }}>{v.num}</span>
-                  <h3 className="font-display font-light text-ivory mt-4 mb-4" style={{ fontSize: "clamp(1.25rem,2vw,1.75rem)" }}>{v.title}</h3>
-                  <p className="font-body text-sm text-ivory/55 leading-[1.8]">{v.body}</p>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ── Team ── */}
-        <section className="section-py" style={{ background: "#FAF7F2" }}>
-          <div className="container-luxury">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.55 }}>
-              <p className="font-body text-[0.65rem] tracking-[0.3em] uppercase text-rose-gold-deep mb-4">The Team</p>
-              <h2 className="font-display font-light text-plum mb-12" style={{ fontSize: "clamp(1.75rem,3.5vw,2.75rem)" }}>The hands we trust with yours.</h2>
-            </motion.div>
-            <motion.div
-              variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
-              initial="hidden"
-              whileInView="visible"
-              viewport={VP}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-            >
-              {TEAM.map((member) => (
-                <motion.div
-                  key={member.name}
-                  variants={item}
-                  whileHover={{ y: -5, boxShadow: "0 12px 32px rgba(28,11,46,0.15)" }}
-                  transition={{ duration: 0.25 }}
-                  className="group rounded-[20px] overflow-hidden"
-                  style={{ boxShadow: "0 2px 8px rgba(28,11,46,0.07)" }}
-                >
-                  {/* Portrait */}
-                  <div className="aspect-[4/5] relative overflow-hidden" style={{ background: member.bg }}>
-                    <Image
-                      src={member.src}
-                      alt={`${member.name}, ${member.role}`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-                      unoptimized
-                    />
-                    {/* Years badge */}
-                    <div className="absolute top-4 right-4 z-10">
-                      <span className="font-body text-[0.6rem] tracking-[0.18em] uppercase px-2.5 py-1 rounded-pill" style={{ background: "rgba(28,11,46,0.55)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)", border: "1px solid rgba(200,149,108,0.2)", color: "rgba(245,230,200,0.65)" }}>
-                        {member.years}
-                      </span>
-                    </div>
-                  </div>
-                  {/* Card footer */}
-                  <div className="p-5 bg-ivory border-t border-champagne-dark/30">
-                    <p className="font-display text-[1.1rem] font-light text-plum leading-tight">{member.name}</p>
-                    <p className="font-body text-[0.7rem] text-rose-gold-deep tracking-[0.1em] mt-1">{member.role}</p>
-                    <div className="mt-3 pt-3 border-t border-champagne-dark/50 flex items-center gap-2">
-                      <div className="w-1 h-1 rounded-full bg-rose-gold/50 shrink-0" aria-hidden />
-                      <p className="font-body text-[0.72rem] text-charcoal/65 leading-snug">{member.specialty}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ── CTA ── */}
-        <motion.section
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
-          transition={{ duration: 0.6 }}
-          className="section-py-sm text-center"
-          style={{ background: "#F5E6C8" }}
-        >
-          <div className="container-luxury max-w-xl mx-auto">
-            <h2 className="font-display font-light text-plum mb-8" style={{ fontSize: "clamp(1.75rem,3.5vw,2.75rem)" }}>Ready to experience the difference?</h2>
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} style={{ display: "inline-flex" }}>
-              <Link
-                href="/booking"
-                className="inline-flex items-center gap-2.5 font-body text-[0.82rem] tracking-[0.12em] uppercase text-ivory bg-rose-gold hover:bg-rose-gold-dark rounded-pill px-10 py-4 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
-              >
-                Book a Visit
-              </Link>
-            </motion.div>
-          </div>
-        </motion.section>
       </main>
       <Footer />
     </>

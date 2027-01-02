@@ -36,13 +36,13 @@ export function GalleryTile({
   return (
     <button
       type="button"
+      aria-label={`View larger: ${item.label}`}
       onClick={() => onOpen(item)}
-      aria-label={`View ${item.label}, ${item.category}`}
       className="group relative block w-full overflow-hidden rounded-[14px] sm:rounded-[18px] cursor-zoom-in bg-plum/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-gold"
     >
       <Image
         src={assetPath(item.src)}
-        alt={item.label}
+        alt=""
         width={item.width}
         height={item.height}
         sizes={sizes}
@@ -50,29 +50,12 @@ export function GalleryTile({
         className="block w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.05]"
       />
 
-      {/* Category badge (hover devices: fades out as the overlay comes in) */}
-      <span
-        className="absolute top-3 left-3 sm:top-4 sm:left-4 font-body text-[0.58rem] sm:text-[0.6rem] tracking-[0.2em] uppercase px-2.5 py-1 rounded-pill transition-opacity duration-300 group-hover:opacity-0 [@media(hover:none)]:hidden"
-        style={{
-          background: "rgba(28,11,46,0.55)",
-          backdropFilter: "blur(6px)",
-          WebkitBackdropFilter: "blur(6px)",
-          border: "1px solid rgba(200,149,108,0.15)",
-          color: "rgba(245,230,200,0.8)",
-        }}
-      >
-        {item.category}
-      </span>
-
       {/* Caption: on hover for mouse users, always visible on touch screens */}
       <span
         className="absolute inset-0 flex flex-col justify-end p-3 sm:p-5 text-left opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300"
-        style={{ background: "linear-gradient(to top,rgba(28,11,46,0.8) 0%,rgba(28,11,46,0.25) 45%,transparent 70%)" }}
+        style={{ background: "linear-gradient(to top,rgba(28,11,46,0.88) 0%,rgba(28,11,46,0.7) 2.75rem,transparent 6rem)" }}
       >
-        <span className="block font-body text-[0.56rem] sm:text-[0.62rem] tracking-[0.22em] uppercase text-rose-gold-light mb-1">
-          {item.category}
-        </span>
-        <span className="block font-display text-[0.95rem] sm:text-xl font-light text-ivory leading-tight">
+        <span className="block font-display text-[0.95rem] sm:text-xl text-ivory leading-tight">
           {item.label}
         </span>
       </span>
@@ -208,20 +191,20 @@ function LightboxDialog({
         {/* Info bar */}
         <div className="bg-plum px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="font-body text-[0.6rem] tracking-[0.25em] uppercase text-rose-gold mb-1">
+            <p className="font-body text-[0.95rem] text-rose-gold mb-1">
               {item.category}
-              <span className="text-ivory/40 ml-2 tracking-[0.12em]">
+              <span className="text-ivory ml-2 ">
                 {index + 1} / {items.length}
               </span>
             </p>
-            <p className="font-display text-xl sm:text-2xl font-light text-ivory leading-tight truncate">
+            <p className="font-display text-xl sm:text-2xl text-ivory leading-tight truncate">
               {item.label}
             </p>
           </div>
           <Link
             href={`/booking?service=${CATEGORY_SERVICE[item.category]}`}
             onClick={onClose}
-            className="btn-primary shrink-0 px-5 py-3 text-[0.72rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
+            className="btn-primary shrink-0 px-5 py-3 text-[0.95rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
           >
             Book this
           </Link>
@@ -232,7 +215,7 @@ function LightboxDialog({
         type="button"
         onClick={onClose}
         aria-label="Close gallery"
-        className="absolute top-3 right-3 sm:top-6 sm:right-6 w-11 h-11 flex items-center justify-center rounded-full text-ivory/70 hover:text-ivory border border-ivory/15 hover:border-ivory/40 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-gold"
+        className="absolute top-3 right-3 sm:top-6 sm:right-6 w-11 h-11 flex items-center justify-center rounded-full text-ivory hover:text-ivory border border-ivory/15 hover:border-ivory/40 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-gold"
         style={{ background: "rgba(28,11,46,0.6)" }}
       >
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
@@ -258,7 +241,7 @@ function LightboxArrow({
       onClick={onClick}
       disabled={disabled}
       aria-label={dir === "prev" ? "Previous image" : "Next image"}
-      className={`absolute top-1/2 -translate-y-1/2 ${dir === "prev" ? "left-2 sm:left-3" : "right-2 sm:right-3"} w-11 h-11 flex items-center justify-center rounded-full text-ivory/80 hover:text-ivory disabled:opacity-0 disabled:pointer-events-none transition-opacity duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-gold`}
+      className={`absolute top-1/2 -translate-y-1/2 ${dir === "prev" ? "left-2 sm:left-3" : "right-2 sm:right-3"} w-11 h-11 flex items-center justify-center rounded-full text-ivory hover:text-ivory disabled:opacity-0 disabled:pointer-events-none transition-opacity duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-gold`}
       style={{ background: "rgba(28,11,46,0.55)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)" }}
     >
       <svg width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden>

@@ -20,11 +20,11 @@ const SECTIONS = [
   },
   {
     title: "Cookies",
-    body: `Our website may use cookies to improve your browsing experience. These are small text files stored on your device. You can disable cookies through your browser settings; however, some features of the site may not function correctly without them.`,
+    body: `This website sets no cookies and runs no ads or visitor tracking.`,
   },
   {
-    title: "Third-Party Services",
-    body: `Our website is hosted on Cloudflare Pages. Any contact forms use client-side validation only and do not transmit data to third-party processors. Our website is hosted on Cloudflare Pages.`,
+    title: "The chat",
+    body: `Questions you type into the chat go to an AI service so it can answer from this website. Please leave out anything private, health details included, and call us about allergies or skin conditions.`,
   },
   {
     title: "Data Security",
@@ -32,7 +32,7 @@ const SECTIONS = [
   },
   {
     title: "Your Rights",
-    body: `You may request access to, correction of, or deletion of any personal information we hold about you by contacting us at hello@luxebeautylounge.com. We will respond to your request within a reasonable timeframe.`,
+    body: `You may request access to, correction of, or deletion of any personal information we hold about you by contacting us at hello@luxebeautylounge.example. We will respond to your request within a reasonable timeframe.`,
   },
   {
     title: "Changes to This Policy",
@@ -40,7 +40,7 @@ const SECTIONS = [
   },
   {
     title: "Contact Us",
-    body: `If you have any questions about this Privacy Policy, please contact us at hello@luxebeautylounge.com or call (555) 820-4400.`,
+    body: `If you have any questions about this Privacy Policy, please contact us at hello@luxebeautylounge.example or call (209) 555-0144.`,
   },
 ];
 
@@ -54,34 +54,17 @@ export default function PrivacyPolicyPage() {
       <main id="main-content" tabIndex={-1} className="bg-ivory min-h-screen">
         {/* Hero header */}
         <div className="relative pt-40 pb-20 overflow-hidden" style={{ background: "#1C0B2E" }}>
-          <div
-            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] opacity-[0.08]"
-            style={{ background: "radial-gradient(ellipse,#C8956C 0%,transparent 70%)", filter: "blur(60px)" }}
-            aria-hidden
-          />
           <div className="container-luxury max-w-3xl">
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: EASE }}
-              className="font-body text-[0.68rem] tracking-[0.3em] uppercase text-rose-gold mb-4"
-            >
-              Legal
-            </motion.p>
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
-              className="font-display font-light text-ivory leading-tight"
+              className="font-display text-ivory leading-tight"
               style={{ fontSize: "clamp(2.5rem, 5vw, 3.5rem)" }}
             >
               Privacy Policy
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="font-body text-sm text-ivory/55 mt-4"
+              className="font-body text-sm text-ivory mt-4"
             >
               Effective date: June 2026
             </motion.p>
@@ -92,11 +75,9 @@ export default function PrivacyPolicyPage() {
         <div className="container-luxury max-w-3xl py-20">
           {/* Intro */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
             viewport={VP}
             transition={{ duration: 0.6, ease: EASE }}
-            className="font-body text-charcoal/65 leading-[1.85] mb-14"
+            className="font-body text-charcoal leading-[1.85] mb-14"
             style={{ fontSize: "1.0625rem" }}
           >
             Luxe Beauty Lounge (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) is committed to protecting your privacy.
@@ -108,25 +89,21 @@ export default function PrivacyPolicyPage() {
             {SECTIONS.map((s, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
                 viewport={VP}
                 transition={{ duration: 0.55, delay: 0.04 * (i % 4), ease: EASE }}
                 className="group border-b border-charcoal/8 pb-10 last:border-0"
               >
                 <div className="flex items-start gap-4 mb-3">
-                  <span className="font-display font-light text-rose-gold/40 leading-none mt-1" style={{ fontSize: "1.1rem" }}>{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className="font-display font-light text-plum" style={{ fontSize: "clamp(1.15rem, 1.8vw, 1.4rem)" }}>{s.title}</h2>
+                  <span className="font-display text-rose-gold-deep leading-none mt-1" style={{ fontSize: "1.1rem" }}>{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="font-display text-plum" style={{ fontSize: "clamp(1.15rem, 1.8vw, 1.4rem)" }}>{s.title}</h2>
                 </div>
-                <p className="font-body text-charcoal/65 leading-[1.85] pl-10">{s.body}</p>
+                <p className="font-body text-charcoal leading-[1.85] pl-10 [overflow-wrap:anywhere]">{s.body}</p>
               </motion.div>
             ))}
           </div>
 
           {/* Back link */}
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
             viewport={VP}
             transition={{ duration: 0.5 }}
             className="mt-16 pt-8 border-t border-charcoal/10 flex items-center justify-between"
@@ -137,8 +114,8 @@ export default function PrivacyPolicyPage() {
               </svg>
               Back to Home
             </Link>
-            <Link href="/terms-of-service" className="font-body text-sm text-charcoal/65 hover:text-charcoal/70 transition-colors duration-300">
-              Terms of Service →
+            <Link href="/terms-of-service" className="font-body text-sm text-charcoal hover:text-charcoal transition-colors duration-300">
+              Terms of Service
             </Link>
           </motion.div>
         </div>

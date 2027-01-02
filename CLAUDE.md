@@ -14,7 +14,7 @@ Portfolio demo site for Alectronic Solutions showcasing a premium web presence f
 - **Styling:** Tailwind CSS with custom design tokens
 - **Animation:** Framer Motion
 - **Deployment:** Static export (`output: 'export'`) → Cloudflare Pages
-- **Forms:** FormSubmit (no backend required)
+- **Forms:** end in the thank-you window, nothing is sent
 
 ## Design System
 
@@ -58,7 +58,7 @@ Portfolio demo site for Alectronic Solutions showcasing a premium web presence f
 | `/services` | Full service menu with pricing |
 | `/about` | Founder story, team, values |
 | `/gallery` | Photo portfolio, masonry grid |
-| `/booking` | Contact/booking form via FormSubmit |
+| `/booking` | Booking form |
 
 ## Home Sections (in order)
 
@@ -132,16 +132,22 @@ npm run lint      # ESLint
 npx tsc --noEmit  # Type check only
 ```
 
-## FormSubmit Setup
-
-Forms POST to `https://formsubmit.co/{email}`. No backend needed. Configure:
-- `_subject` hidden field for email subject
-- `_captcha` set to `false` for demo
-- `_next` redirect URL after submission
-
 ## Notes
 
 - Static export means no server-side features (no API routes, no server actions with side effects)
 - All images should be in `public/images/` and use `next/image`
 - Placeholder images: use a consistent placeholder service or local SVG placeholders
 - No `<Image>` `unoptimized` prop — configure `remotePatterns` in `next.config.ts` if using external image URLs
+
+## The opening video
+
+`src/components/ui/OpeningVideo.tsx` plays `public/video/opening.mp4` (and `opening-p.mp4`, an upright cut for phones) behind the home page heading. The first frame is a plain picture (`opening.avif`), so the page is complete without the video. It loads after the page, pauses off screen, has a pause button, and never loads with reduced motion or data saver. Layout is in `opening.css` beside it. The scroll scene sits right below in a `.follow` wrapper that fades it in.
+
+## Forms, chat and security
+
+Asked for by Alec on January 1, 2027. These replace anything older in this file about FormSubmit or other form services.
+
+- Every form ends in `sayThanks()` (`src/components/ThankYou.tsx`): a window that says "Thank you" and how to reach Alec. Nothing is sent or saved, and no form has an `action`.
+- The chat opens from a plain text link on a tab at the bottom right, and from "Ask a question" in the footer (`data-ask`). `useAskTab.ts` keeps the tab on top of the phone bar (`data-action-bar`) and hides it while the footer link is on screen.
+- `scripts/secure.mjs` runs after every build. It gives each page its own Content-Security-Policy and writes `out/_headers`. Inline event handlers and scripts from other sites will not run. Keep `npm audit` at 0.
+- Accessibility target: WCAG 2.2 AA. Windows over the page use a native `<dialog>` or `useModal`.

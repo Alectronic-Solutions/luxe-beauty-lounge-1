@@ -1,100 +1,24 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { NoiseOverlay } from "@/components/ui/NoiseOverlay";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+import { VisitPhoto, type VisitPhotoName } from "@/components/ui/VisitPhoto";
 
 interface PageHeaderProps {
-  eyebrow: string;
   title: React.ReactNode;
   subtitle?: string;
-  /** Extra content rendered below subtitle, e.g. stats or CTA */
   children?: React.ReactNode;
+  /** Show this treatment photo beside the title. */
+  photo?: VisitPhotoName;
 }
 
-export function PageHeader({ eyebrow, title, subtitle, children }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, children, photo }: PageHeaderProps) {
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{ background: "#1C0B2E", paddingTop: "calc(var(--nav-h, 72px) + clamp(2.5rem, 7vw, 5rem))", paddingBottom: "clamp(3rem,7vw,5.5rem)" }}
-      aria-label="Page header"
-    >
-      {/* Ambient mesh, lightweight version of hero blobs */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-        <div
-          className="absolute -top-1/4 -right-1/4 w-[600px] h-[600px] rounded-full opacity-[0.09]"
-          style={{ background: "radial-gradient(circle, #C8956C 0%, transparent 70%)", filter: "blur(72px)" }}
-        />
-        <div
-          className="absolute -bottom-1/3 -left-1/4 w-[500px] h-[500px] rounded-full opacity-[0.06]"
-          style={{ background: "radial-gradient(circle, #F5E6C8 0%, transparent 70%)", filter: "blur(80px)" }}
-        />
-        {/* Grain */}
-        <NoiseOverlay />
+    <section className="bg-blush" style={{ paddingTop: "var(--nav-h)" }}>
+      <div className={photo ? "grid lg:min-h-[30rem] lg:grid-cols-[1.25fr_1fr]" : ""}>
+      <div className={`flex flex-col justify-center py-12 lg:py-20 ${photo ? "px-[clamp(1.5rem,6vw,4.5rem)] lg:pl-[max(4.5rem,calc((100vw-1280px)/2+4.5rem))] lg:pr-12" : "container-luxury"}`}>
+        <h1 className="max-w-4xl text-balance font-display text-[clamp(2.5rem,5.5vw,5rem)] text-plum">{title}</h1>
+        {subtitle && <p className="mt-5 max-w-xl text-lg leading-relaxed text-plum">{subtitle}</p>}
+        {children && <div className="mt-8 text-plum">{children}</div>}
       </div>
-
-      {/* Left accent rule */}
-      <motion.div
-        initial={{ scaleY: 0, opacity: 0 }}
-        animate={{ scaleY: 1, opacity: 1 }}
-        transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
-        className="pointer-events-none absolute hidden md:block left-14 top-1/2 -translate-y-1/2 h-20 w-px origin-top"
-        style={{ background: "linear-gradient(to bottom, transparent, #C8956C 40%, #C8956C 60%, transparent)" }}
-        aria-hidden
-      />
-
-      <div className="container-luxury relative">
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="font-body text-[0.68rem] tracking-[0.32em] uppercase text-rose-gold mb-5 flex items-center gap-3"
-        >
-          <span className="w-5 h-px bg-rose-gold/60" aria-hidden />
-          {eyebrow}
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.25, ease: EASE }}
-          className="font-display font-light text-ivory text-balance max-w-3xl"
-          style={{ fontSize: "clamp(2.25rem, 5.5vw, 5rem)", lineHeight: 1.06, letterSpacing: "-0.015em" }}
-        >
-          {title}
-        </motion.h1>
-
-        {subtitle && (
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-6 font-body font-light text-ivory/55 leading-[1.8] max-w-xl"
-            style={{ fontSize: "clamp(0.95rem, 1.3vw, 1.05rem)" }}
-          >
-            {subtitle}
-          </motion.p>
-        )}
-
-        {children && (
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.5 }}
-            className="mt-8"
-          >
-            {children}
-          </motion.div>
-        )}
+      {photo && <VisitPhoto show={photo} className="h-72 sm:h-80 lg:h-auto" />}
       </div>
-
-      {/* Bottom fade into next section */}
-      <div
-        className="pointer-events-none absolute bottom-0 inset-x-0 h-16"
-        style={{ background: "linear-gradient(to bottom, transparent, rgba(28,11,46,0.25))" }}
-        aria-hidden
-      />
     </section>
   );
 }

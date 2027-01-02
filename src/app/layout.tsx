@@ -1,26 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./reveal.css";
+import "./lines.css";
+import "./scroll.css";
 import { FloatingBookButton } from "@/components/layout/FloatingBookButton";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { assetPath } from "@/lib/assetPath";
-import { SITE_URL, canonical } from "@/lib/site";
+import { BASE_PATH, SITE_URL, canonical } from "@/lib/site";
+import { DemoChat } from "@/components/DemoChat";
 import DemoNotice from "./DemoNotice";
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/layout/SampleBar';
+import ThankYou from '@/components/ThankYou';
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const bodoni = localFont({
+  src: [
+    { path: "./fonts/bodoni-moda-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/bodoni-moda-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/bodoni-moda-italic.woff2", weight: "600", style: "italic" },
+    { path: "./fonts/bodoni-moda.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/bodoni-moda.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/bodoni-moda.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-cormorant",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const dmSans = localFont({
+  src: [
+    { path: "./fonts/dm-sans.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-sans.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/dm-sans.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-dm-sans",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 const OG_IMAGE = canonical("/images/og.jpg");
@@ -40,7 +55,7 @@ export const metadata: Metadata = {
     template: "%s | Luxe Beauty Lounge",
   },
   description:
-    "An elevated beauty experience crafted for those who expect the exceptional. Luxury facials, hair color, bridal packages, and more.",
+    "A private day spa and salon in Larkmoor, California. Facials, hair color, brows, nails, body treatments and bridal, one client per room.",
   keywords: [
     "luxury salon",
     "day spa",
@@ -48,7 +63,7 @@ export const metadata: Metadata = {
     "bridal beauty",
     "signature facial",
     "beauty lounge",
-    "Westfield NJ salon",
+    "Larkmoor CA salon",
   ],
   alternates: {
     canonical: canonical("/"),
@@ -61,7 +76,7 @@ export const metadata: Metadata = {
     url: canonical("/"),
     title: "Luxe Beauty Lounge | Luxury Day Spa & Salon",
     description:
-      "An elevated beauty experience crafted for those who expect the exceptional.",
+      "A private day spa and salon in Larkmoor, California. One client per room.",
     images: [
       {
         url: OG_IMAGE,
@@ -75,7 +90,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Luxe Beauty Lounge | Luxury Day Spa & Salon",
     description:
-      "An elevated beauty experience crafted for those who expect the exceptional.",
+      "A private day spa and salon in Larkmoor, California. One client per room.",
     images: [OG_IMAGE],
   },
 };
@@ -86,8 +101,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${bodoni.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
         <link rel="icon" href={assetPath("/favicon.ico")} sizes="16x16 32x32 48x48" type="image/x-icon" />
         <link rel="shortcut icon" href={assetPath("/favicon.ico")} />
         <link rel="apple-touch-icon" href={assetPath("/favicon.png")} />
@@ -96,11 +112,37 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+        <SampleBar />
         <MotionProvider>
-          <CustomCursor />
           {children}
           <DemoNotice />
           <FloatingBookButton />
+          <ThankYou />
+        <DemoChat
+            site="luxe-beauty"
+            name="Luxe Beauty Lounge"
+            note="AI assistant for a fictional salon. It can make mistakes, and it cannot hold an appointment."
+            greeting="Hello. Tell me what you have in mind and how long you have, and I'll suggest something from the menu."
+            starters={["I have 90 minutes on Saturday", "What does balayage cost?", "Do you do bridal parties?"]}
+            base={BASE_PATH}
+            pages={{
+              "/services": "the Services page",
+              "/booking": "the Booking page",
+              "/gallery": "the Gallery",
+              "/about": "the About page",
+            }}
+            theme={{
+              "--chat-main": "#1C0B2E",
+              "--chat-on-main": "#FFFFFF",
+              "--chat-paper": "#FFFFFF",
+              "--chat-card": "#EFE4EC",
+              "--chat-ink": "#1C0B2E",
+              "--chat-line": "rgb(28 11 46 / 0.25)",
+              "--chat-radius": "18px",
+              "--chat-font": "var(--font-dm-sans), system-ui, sans-serif",
+              "--chat-head-font": "var(--font-cormorant), Georgia, serif",
+            }}
+          />
         </MotionProvider>
       </body>
     </html>
